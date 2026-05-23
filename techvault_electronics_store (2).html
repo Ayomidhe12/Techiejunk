@@ -1,0 +1,1214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechVault</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#13131a;--surface2:#1c1c26;--surface3:#232330;
+  --border:#2a2a3a;--border2:#363650;
+  --text:#f0f0f8;--text2:#9898b8;--text3:#5a5a78;
+  --accent:#00d4ff;--accent2:#7c3aed;--accent3:#f59e0b;
+  --red:#ef4444;--green:#22c55e;--orange:#f97316;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{background:rgba(10,10,15,0.95);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
+.logo{font-family:var(--font-head);font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-link{color:var(--text2);cursor:pointer;font-size:13px;font-weight:500;transition:color .2s}
+.nav-link:hover{color:var(--text)}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.nav-btn{background:none;border:1px solid var(--border);color:var(--text2);padding:7px 14px;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-size:13px;transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cart-btn{background:var(--accent);border:none;color:#000;padding:7px 16px;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;transition:all .2s}
+.cart-btn:hover{background:#00b8d9}
+.cart-count{background:#000;color:var(--accent);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+
+/* SEARCH */
+.search-bar{flex:1;max-width:380px;margin:0 24px;position:relative}
+.search-input{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 16px 8px 38px;border-radius:10px;font-family:var(--font-body);font-size:13px;outline:none;transition:border-color .2s}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--accent)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px}
+
+/* HERO */
+.hero{padding:48px 24px;text-align:center;background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(0,212,255,0.06),transparent)}
+.hero-tag{display:inline-block;background:rgba(0,212,255,0.1);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;border:1px solid rgba(0,212,255,0.2)}
+.hero h1{font-family:var(--font-head);font-size:42px;font-weight:800;line-height:1.1;margin-bottom:12px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--text2);font-size:15px;max-width:480px;margin:0 auto 28px}
+.hero-ctas{display:flex;gap:12px;justify-content:center}
+.btn-primary{background:var(--accent);color:#000;padding:11px 24px;border-radius:10px;font-weight:600;cursor:pointer;border:none;font-family:var(--font-body);font-size:14px;transition:all .2s}
+.btn-primary:hover{background:#00b8d9;transform:translateY(-1px)}
+.btn-outline{background:none;color:var(--text);padding:11px 24px;border-radius:10px;font-weight:500;cursor:pointer;border:1px solid var(--border);font-family:var(--font-body);font-size:14px;transition:all .2s}
+.btn-outline:hover{border-color:var(--text2)}
+
+/* BRANDS */
+.brands-strip{padding:20px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.brands-scroll{display:flex;gap:32px;align-items:center;animation:scroll 30s linear infinite}
+.brand-pill{background:var(--surface2);border:1px solid var(--border);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap;cursor:pointer;transition:all .2s}
+.brand-pill:hover,.brand-pill.active{background:rgba(0,212,255,0.1);border-color:var(--accent);color:var(--accent)}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* FILTERS */
+.filters{padding:20px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filter-label{color:var(--text3);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
+.filter-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s}
+.filter-btn:hover{border-color:var(--border2);color:var(--text)}
+.filter-btn.active{background:rgba(0,212,255,0.1);border-color:var(--accent);color:var(--accent)}
+.sort-select{background:var(--surface2);border:1px solid var(--border);color:var(--text2);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-family:var(--font-body);margin-left:auto;outline:none}
+
+/* GRID */
+.section{padding:0 24px 40px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-title{font-family:var(--font-head);font-size:20px;font-weight:700}
+.see-all{color:var(--accent);font-size:13px;cursor:pointer}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+
+/* CARD */
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .25s;position:relative}
+.product-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.card-badge{position:absolute;top:10px;left:10px;z-index:2;padding:3px 10px;border-radius:6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.badge-sale{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.badge-new{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+.badge-hot{background:rgba(249,115,22,.12);color:var(--orange);border:1px solid rgba(249,115,22,.25)}
+.badge-low{background:rgba(245,158,11,.12);color:var(--accent3);border:1px solid rgba(245,158,11,.25)}
+.badge-out{background:rgba(100,100,120,.1);color:var(--text3);border:1px solid var(--border)}
+.card-wish{position:absolute;top:10px;right:10px;z-index:2;background:rgba(13,13,20,.7);border:1px solid var(--border);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .2s;backdrop-filter:blur(8px)}
+.card-wish:hover{border-color:var(--red);background:rgba(239,68,68,.1)}
+.card-wish.active{border-color:var(--red);background:rgba(239,68,68,.15);color:var(--red)}
+.card-img{width:100%;height:160px;object-fit:cover;background:var(--surface2)}
+.card-img-placeholder{width:100%;height:160px;background:linear-gradient(135deg,var(--surface2),var(--surface3));display:flex;align-items:center;justify-content:center;font-size:40px}
+.card-body{padding:12px 14px 14px}
+.card-brand{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);margin-bottom:4px}
+.card-name{font-family:var(--font-head);font-size:13px;font-weight:600;line-height:1.3;margin-bottom:6px;color:var(--text)}
+.card-specs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.spec-tag{background:var(--surface3);color:var(--text3);padding:2px 7px;border-radius:5px;font-size:10px}
+.card-rating{display:flex;align-items:center;gap:5px;margin-bottom:10px}
+.stars{color:var(--accent3);font-size:12px}
+.rating-num{font-size:11px;color:var(--text2)}
+.card-pricing{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.price-current{font-family:var(--font-head);font-size:18px;font-weight:700;color:var(--text)}
+.price-original{font-size:12px;color:var(--text3);text-decoration:line-through}
+.price-save{font-size:11px;color:var(--green);font-weight:600}
+.card-stock{font-size:11px;margin-bottom:10px}
+.stock-in{color:var(--green)}
+.stock-low{color:var(--accent3)}
+.stock-out{color:var(--text3)}
+.card-footer{display:flex;gap:8px}
+.btn-cart{flex:1;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);color:var(--accent);padding:8px;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-size:12px;font-weight:600;transition:all .2s}
+.btn-cart:hover{background:rgba(0,212,255,0.15);border-color:var(--accent)}
+.btn-buy{background:var(--accent);border:none;color:#000;padding:8px 14px;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-size:12px;font-weight:700;transition:all .2s;white-space:nowrap}
+.btn-buy:hover{background:#00b8d9}
+.btn-buy-disabled{background:var(--surface3);border:none;color:var(--text3);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:not-allowed}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,5,10,.85);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;width:100%;max-width:880px;overflow:hidden;margin:auto}
+.modal-header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-close{background:var(--surface2);border:1px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.modal-gallery{padding:24px;border-right:1px solid var(--border)}
+.modal-main-img{width:100%;height:300px;object-fit:cover;border-radius:12px;background:var(--surface2);margin-bottom:12px}
+.modal-main-img-placeholder{width:100%;height:300px;border-radius:12px;background:linear-gradient(135deg,var(--surface2),var(--surface3));display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:12px}
+.modal-thumbnails{display:flex;gap:8px}
+.modal-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--surface2);border:2px solid transparent;cursor:pointer;transition:border-color .2s}
+.modal-thumb.active{border-color:var(--accent)}
+.modal-thumb-ph{width:56px;height:56px;border-radius:8px;background:var(--surface3);border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px}
+.modal-info{padding:24px;overflow-y:auto;max-height:560px}
+.modal-brand{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:6px}
+.modal-name{font-family:var(--font-head);font-size:20px;font-weight:700;line-height:1.2;margin-bottom:10px}
+.modal-rating{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.modal-price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.modal-price{font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--text)}
+.modal-orig{font-size:16px;color:var(--text3);text-decoration:line-through}
+.modal-save{font-size:13px;color:var(--green);font-weight:600}
+.modal-sku{font-size:11px;color:var(--text3);margin-bottom:16px}
+.modal-desc{color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:16px}
+.modal-variants{margin-bottom:14px}
+.variant-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:6px}
+.variant-options{display:flex;gap:6px;flex-wrap:wrap}
+.variant-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text2);padding:5px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s}
+.variant-btn:hover{border-color:var(--border2);color:var(--text)}
+.variant-btn.active{background:rgba(0,212,255,0.1);border-color:var(--accent);color:var(--accent)}
+.modal-specs{margin-bottom:16px}
+.specs-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:8px}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.spec-item{background:var(--surface2);border-radius:8px;padding:8px 10px}
+.spec-key{font-size:10px;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.3px}
+.spec-val{font-size:12px;font-weight:500;color:var(--text)}
+.modal-stock-ship{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.stock-badge{padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600}
+.stock-badge.in{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2)}
+.stock-badge.low{background:rgba(245,158,11,.1);color:var(--accent3);border:1px solid rgba(245,158,11,.2)}
+.stock-badge.out{background:var(--surface3);color:var(--text3);border:1px solid var(--border)}
+.ship-info{padding:5px 12px;border-radius:8px;font-size:12px;color:var(--text2);background:var(--surface2);border:1px solid var(--border)}
+.modal-actions{display:flex;gap:10px;margin-bottom:14px}
+.modal-cart{flex:1;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:var(--accent);padding:12px;border-radius:10px;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:14px;transition:all .2s}
+.modal-cart:hover{background:rgba(0,212,255,.15)}
+.modal-buy{flex:1;background:var(--accent);border:none;color:#000;padding:12px;border-radius:10px;cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:14px;transition:all .2s}
+.modal-buy:hover{background:#00b8d9}
+.modal-warranty{font-size:11px;color:var(--text3);display:flex;gap:12px;flex-wrap:wrap}
+.warranty-item{display:flex;align-items:center;gap:4px}
+
+/* REVIEWS */
+.reviews-section{padding:16px 24px 24px;border-top:1px solid var(--border);grid-column:1/-1}
+.reviews-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.review-summary{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.review-score{font-family:var(--font-head);font-size:36px;font-weight:800}
+.review-bars{flex:1}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px}
+.bar-track{flex:1;height:4px;background:var(--surface3);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent3);border-radius:2px;transition:width .5s}
+.review-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.review-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.review-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.reviewer{font-size:12px;font-weight:600}
+.review-date{font-size:10px;color:var(--text3)}
+.review-text{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* CART SIDEBAR */
+.cart-sidebar{position:fixed;right:-400px;top:0;width:380px;height:100vh;background:var(--surface);border-left:1px solid var(--border);z-index:300;transition:right .3s;display:flex;flex-direction:column}
+.cart-sidebar.open{right:0}
+.cart-head{padding:20px 20px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:var(--font-head);font-size:18px;font-weight:700}
+.cart-body{flex:1;overflow-y:auto;padding:16px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:56px;height:56px;border-radius:8px;background:var(--surface2);object-fit:cover;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:500;margin-bottom:2px}
+.cart-item-variant{font-size:11px;color:var(--text3)}
+.cart-item-price{font-size:14px;font-weight:700;color:var(--accent)}
+.cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);width:24px;height:24px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}
+.qty-btn:hover{border-color:var(--accent)}
+.cart-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:2px 6px}
+.cart-remove:hover{color:var(--red)}
+.cart-foot{padding:16px 20px;border-top:1px solid var(--border)}
+.cart-subtotal{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:16px;font-family:var(--font-head);font-size:18px;font-weight:700}
+.checkout-btn{width:100%;background:var(--accent);border:none;color:#000;padding:14px;border-radius:10px;cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:15px;transition:all .2s}
+.checkout-btn:hover{background:#00b8d9}
+.cart-empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.cart-empty-icon{font-size:48px;margin-bottom:12px}
+.empty-state{text-align:center;padding:60px 24px;color:var(--text3)}
+.empty-icon{font-size:56px;margin-bottom:16px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface2);border:1px solid var(--accent);color:var(--text);padding:12px 18px;border-radius:10px;z-index:400;font-size:13px;transform:translateY(20px);opacity:0;transition:all .3s;max-width:280px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-accent{color:var(--accent);font-weight:600}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 24px;margin-top:40px}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.footer-col h4{font-family:var(--font-head);font-size:13px;font-weight:700;margin-bottom:12px;color:var(--text)}
+.footer-col a{display:block;color:var(--text3);font-size:12px;margin-bottom:7px;cursor:pointer;transition:color .2s;text-decoration:none}
+.footer-col a:hover{color:var(--text2)}
+.footer-bottom{border-top:1px solid var(--border);margin-top:24px;padding-top:16px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text3)}
+
+@media(max-width:700px){
+  .modal-body{grid-template-columns:1fr}
+  .modal-gallery{border-right:none;border-bottom:1px solid var(--border)}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .review-cards{grid-template-columns:1fr}
+  .specs-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="closeProduct()">⚡ TechVault</div>
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="searchInput" placeholder="Search products, brands..." oninput="handleSearch()">
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="filterByCategory('all')">All</button>
+    <button class="nav-btn" id="wishBtn">♡ Wishlist <span id="wishCount">0</span></button>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<div id="mainContent">
+  <div class="hero">
+    <div class="hero-tag">🔥 Tech Week Sale — Up to 40% Off</div>
+    <h1>The Future of <span>Electronics</span><br>is Here</h1>
+    <p>80+ premium products from Apple, Samsung, Sony, Dell, and more — with verified specs and real pricing.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="filterByCategory('all')">Shop All Products</button>
+      <button class="btn-outline" onclick="filterByBrand('Apple')">Apple Deals →</button>
+    </div>
+  </div>
+
+  <div class="brands-strip">
+    <div class="brands-scroll" id="brandsScroll">
+    </div>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">Category:</span>
+    <button class="filter-btn active" id="cat-all" onclick="filterByCategory('all')">All</button>
+    <button class="filter-btn" id="cat-smartphones" onclick="filterByCategory('smartphones')">📱 Smartphones</button>
+    <button class="filter-btn" id="cat-laptops" onclick="filterByCategory('laptops')">💻 Laptops</button>
+    <button class="filter-btn" id="cat-audio" onclick="filterByCategory('audio')">🎧 Audio</button>
+    <button class="filter-btn" id="cat-gaming" onclick="filterByCategory('gaming')">🎮 Gaming</button>
+    <button class="filter-btn" id="cat-cameras" onclick="filterByCategory('cameras')">📷 Cameras</button>
+    <button class="filter-btn" id="cat-wearables" onclick="filterByCategory('wearables')">⌚ Wearables</button>
+    <button class="filter-btn" id="cat-accessories" onclick="filterByCategory('accessories')">🖱 Accessories</button>
+    <select class="sort-select" onchange="handleSort(this.value)">
+      <option value="featured">Featured</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="discount">Biggest Discount</option>
+      <option value="newest">Newest</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title" id="sectionTitle">All Products <span style="color:var(--text3);font-weight:400;font-size:14px" id="productCount"></span></div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <div style="font-size:16px;font-weight:600;margin-bottom:6px;color:var(--text2)">No products found</div>
+      <div>Try a different search or filter</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" style="display:none" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:2px" id="modalBreadcrumb">Home / Products</div>
+        <div style="font-size:13px;font-weight:500" id="modalHeaderName"></div>
+      </div>
+      <button class="modal-close" onclick="closeProduct()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-gallery" id="modalGallery"></div>
+      <div class="modal-info" id="modalInfo"></div>
+    </div>
+    <div class="reviews-section" id="modalReviews"></div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <div class="cart-title">🛒 Your Cart</div>
+    <button class="modal-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div style="font-family:var(--font-head);font-size:20px;font-weight:800;background:linear-gradient(135deg,#00d4ff,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px">⚡ TechVault</div>
+      <div style="font-size:12px;color:var(--text3);line-height:1.7">Premium electronics marketplace with the latest tech from top global brands.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a>Smartphones</a><a>Laptops</a><a>Audio</a><a>Gaming</a><a>Cameras</a><a>Wearables</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a>Track Order</a><a>Returns</a><a>Warranty</a><a>FAQs</a><a>Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a>About</a><a>Careers</a><a>Press</a><a>Partners</a><a>Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TechVault. All rights reserved.</span>
+    <span>🔒 Secure checkout · Free shipping over $50 · 30-day returns</span>
+  </div>
+</footer>
+
+<script>
+const PRODUCTS = [
+  // SMARTPHONES
+  {id:1,brand:'Apple',name:'iPhone 15 Pro Max',category:'smartphones',price:1199,original:1299,sku:'APL-IP15PM-256-NTT',emoji:'📱',
+   colors:['Natural Titanium','Blue Titanium','White Titanium','Black Titanium'],storage:['256GB','512GB','1TB'],
+   rating:4.8,reviews:2847,stock:'in',qty:34,ship:'2-4 days',warranty:'1yr Apple + AppleCare',badge:'hot',
+   desc:'The most powerful iPhone ever. A17 Pro chip with a 3-nanometer architecture delivers unprecedented performance. The titanium design makes it lighter yet stronger. A stunning 6.7" Super Retina XDR ProMotion display with 2000 nits peak brightness.',
+   specs:{Display:'6.7" OLED 120Hz',Chip:'A17 Pro',Camera:'48MP + 12MP + 12MP',Battery:'4,422mAh',Storage:'256GB–1TB',OS:'iOS 17',Weight:'221g'},
+   tags:['5G','ProMotion','Face ID','USB-C'],
+   images:['https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&q=80','https://images.unsplash.com/photo-1678652197831-2d180705cd2c?w=600&q=80'],
+   reviewList:[{name:'Alex M.',date:'Nov 2024',stars:5,text:'Incredible camera system. The titanium build feels premium and the ProMotion display is buttery smooth.'},
+               {name:'Sarah K.',date:'Oct 2024',stars:5,text:'Best iPhone yet. The A17 Pro chip makes everything lightning fast. Battery lasts a full day easily.'},
+               {name:'James T.',date:'Nov 2024',stars:4,text:'Great phone but very expensive. The titanium feels great and camera is outstanding though.'},
+               {name:'Priya L.',date:'Dec 2024',stars:5,text:'Amazing upgrade from iPhone 13. The camera improvements alone are worth it.'}]},
+  
+  {id:2,brand:'Samsung',name:'Galaxy S25 Ultra',category:'smartphones',price:1299,original:1399,sku:'SAM-GS25U-512-PHB',emoji:'📱',
+   colors:['Titanium Black','Titanium Gray','Titanium Violet','Titanium Blue'],storage:['256GB','512GB','1TB'],
+   rating:4.7,reviews:1934,stock:'in',qty:28,ship:'1-3 days',warranty:'1yr Samsung',badge:'new',
+   desc:'The Galaxy S25 Ultra redefines what a smartphone can do. Snapdragon 8 Elite processor, 200MP camera with 10x optical zoom, and the most capable S Pen experience yet. Galaxy AI features transform how you create and communicate.',
+   specs:{Display:'6.9" QHD+ 120Hz',Chip:'Snapdragon 8 Elite',Camera:'200MP + 50MP + 10MP',Battery:'5,000mAh',Storage:'256GB–1TB',OS:'Android 15',Weight:'218g'},
+   tags:['S Pen','200MP','AI Features','6.9" Display'],
+   images:['https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80'],
+   reviewList:[{name:'Chris R.',date:'Jan 2025',stars:5,text:'The S Pen integration with Galaxy AI is mind-blowing. Summarize documents, translate on the fly — this feels like the future.'},
+               {name:'Diana W.',date:'Feb 2025',stars:4,text:'200MP camera is absolutely stunning. Night mode photos look professional grade. Very happy with the purchase.'}]},
+
+  {id:3,brand:'Apple',name:'iPhone 15',category:'smartphones',price:799,original:829,sku:'APL-IP15-128-BLK',emoji:'📱',
+   colors:['Black','Blue','Green','Yellow','Pink'],storage:['128GB','256GB','512GB'],
+   rating:4.6,reviews:4210,stock:'in',qty:67,ship:'1-3 days',warranty:'1yr Apple',badge:'sale',
+   desc:'The standard iPhone 15 is anything but ordinary. Dynamic Island, 48MP Main camera, USB-C connectivity, and the powerful A16 Bionic chip. A fantastic all-around flagship at a more accessible price point.',
+   specs:{Display:'6.1" OLED',Chip:'A16 Bionic',Camera:'48MP + 12MP',Battery:'3,877mAh',Storage:'128GB–512GB',OS:'iOS 17',Weight:'171g'},
+   tags:['Dynamic Island','USB-C','48MP','5G'],
+   images:['https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&q=80'],
+   reviewList:[{name:'Tom B.',date:'Oct 2024',stars:5,text:'Great value for a flagship iPhone. Dynamic Island is so useful once you get used to it.'},
+               {name:'Emma S.',date:'Nov 2024',stars:4,text:'Love the USB-C finally! Camera is great for everyday use. Very satisfied.'}]},
+
+  {id:4,brand:'Samsung',name:'Galaxy S24+',category:'smartphones',price:999,original:1099,sku:'SAM-GS24P-256-CRM',emoji:'📱',
+   colors:['Cobalt Violet','Onyx Black','Marble Gray','Sandstone Orange'],storage:['256GB','512GB'],
+   rating:4.6,reviews:1578,stock:'in',qty:41,ship:'2-4 days',warranty:'1yr Samsung',badge:'sale',
+   desc:'Galaxy S24+ brings Galaxy AI to a larger 6.7" display with the Snapdragon 8 Gen 3 processor. Titanium frame, 7 years of OS updates, and a brilliant 50MP ProVisual camera system.',
+   specs:{Display:'6.7" QHD+ 120Hz',Chip:'Snapdragon 8 Gen 3',Camera:'50MP + 12MP + 10MP',Battery:'4,900mAh',Storage:'256GB–512GB',OS:'Android 14',Weight:'196g'},
+   tags:['Galaxy AI','7yr Updates','Titanium Frame'],
+   images:['https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80'],
+   reviewList:[{name:'Raj P.',date:'Feb 2024',stars:5,text:'The Galaxy AI features are genuinely useful. Circle to Search has changed how I browse. Excellent phone.'},
+               {name:'Nicole F.',date:'Mar 2024',stars:4,text:'Great camera, smooth performance. Slightly expensive but well worth it.'}]},
+
+  {id:5,brand:'Google',name:'Pixel 9 Pro',category:'smartphones',price:999,original:1099,sku:'GGL-PX9P-256-OBS',emoji:'📱',
+   colors:['Obsidian','Porcelain','Hazel','Rose Quartz'],storage:['128GB','256GB','512GB','1TB'],
+   rating:4.5,reviews:892,stock:'in',qty:22,ship:'2-5 days',warranty:'1yr Google',badge:'new',
+   desc:'The Pixel 9 Pro is Google\'s most advanced camera phone. Tensor G4 chip runs advanced AI features like Magic Eraser, Best Take, and Video Boost. Brightest Pixel display ever with a stunning new design.',
+   specs:{Display:'6.3" LTPO OLED',Chip:'Google Tensor G4',Camera:'50MP + 48MP + 48MP',Battery:'4,700mAh',Storage:'128GB–1TB',OS:'Android 15',Weight:'199g'},
+   tags:['7yr AI Updates','Magic Eraser','Video Boost'],
+   images:['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80'],
+   reviewList:[{name:'Maya L.',date:'Sep 2024',stars:5,text:'Google\'s AI photo editing features are the best in the business. Magic Eraser works like magic!'},
+               {name:'Ben A.',date:'Oct 2024',stars:4,text:'Excellent camera, clean Android experience. The Tensor chip handles AI tasks brilliantly.'}]},
+
+  // LAPTOPS
+  {id:6,brand:'Apple',name:'MacBook Pro 16" M4 Max',category:'laptops',price:3499,original:3699,sku:'APL-MBP16-M4MAX-1TB',emoji:'💻',
+   colors:['Space Black','Silver'],storage:['512GB SSD','1TB SSD','2TB SSD','4TB SSD'],
+   rating:4.9,reviews:1234,stock:'in',qty:15,ship:'3-5 days',warranty:'1yr Apple',badge:'hot',
+   desc:'The most powerful MacBook ever created. M4 Max chip with up to 16-core CPU and 40-core GPU delivers extraordinary performance for video editors, 3D artists, and developers. Up to 48GB unified memory. The Liquid Retina XDR display is breathtaking.',
+   specs:{Display:'16.2" Liquid Retina XDR',Chip:'Apple M4 Max',Memory:'Up to 48GB',Battery:'Up to 22hrs',Storage:'512GB–4TB SSD',Ports:'3x TB4, SDXC, HDMI, MagSafe',Weight:'2.14kg'},
+   tags:['M4 Max','22hr Battery','ProMotion 120Hz','Mini-LED'],
+   images:['https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80','https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=600&q=80'],
+   reviewList:[{name:'Carlos V.',date:'Nov 2024',stars:5,text:'Absolute beast of a machine. Video editing in Premiere is butter smooth. The 22-hour battery life is not an exaggeration.'},
+               {name:'Lin Z.',date:'Dec 2024',stars:5,text:'Best laptop money can buy for creative work. The display alone is worth the upgrade.'},
+               {name:'Mike H.',date:'Jan 2025',stars:5,text:'Coding, running VMs, AI models — this handles everything effortlessly. Totally silent under normal workloads.'},
+               {name:'Aisha B.',date:'Nov 2024',stars:4,text:'Incredible performance. Expensive but justifiable for professional use.'}]},
+
+  {id:7,brand:'Apple',name:'MacBook Air 13" M3',category:'laptops',price:1099,original:1199,sku:'APL-MBA13-M3-256-MDN',emoji:'💻',
+   colors:['Midnight','Starlight','Space Gray','Sky Blue'],storage:['256GB SSD','512GB SSD','1TB SSD','2TB SSD'],
+   rating:4.8,reviews:3241,stock:'in',qty:52,ship:'1-3 days',warranty:'1yr Apple',badge:'sale',
+   desc:'The world\'s best thin and light laptop. M3 chip delivers up to 60% faster performance than M1. Fanless design runs completely silent. Up to 18 hours of battery life. The ideal laptop for everyday tasks, travel, and creative work.',
+   specs:{Display:'13.6" Liquid Retina',Chip:'Apple M3',Memory:'8GB–24GB',Battery:'Up to 18hrs',Storage:'256GB–2TB SSD',Ports:'2x TB3, MagSafe, 3.5mm',Weight:'1.24kg'},
+   tags:['Fanless','18hr Battery','M3 Chip','1.24kg'],
+   images:['https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=600&q=80'],
+   reviewList:[{name:'Sophie M.',date:'Mar 2024',stars:5,text:'Perfect travel laptop. Absolutely silent, great display, and the battery genuinely lasts all day.'},
+               {name:'David K.',date:'Apr 2024',stars:5,text:'Upgraded from M1 — noticeably faster. The new Sky Blue color is gorgeous.'}]},
+
+  {id:8,brand:'Dell',name:'XPS 15 9530 OLED',category:'laptops',price:1799,original:1999,sku:'DEL-XPS15-9530-OLED',emoji:'💻',
+   colors:['Platinum Silver','Graphite Black'],storage:['512GB SSD','1TB SSD','2TB SSD'],
+   rating:4.6,reviews:876,stock:'in',qty:19,ship:'3-7 days',warranty:'1yr Dell Premier',badge:'sale',
+   desc:'Dell\'s premium XPS 15 now with a stunning 3.5K OLED display. Intel Core Ultra 9 processor paired with NVIDIA GeForce RTX 4070 for exceptional creative and gaming performance. Premium aluminum chassis under 1.9kg.',
+   specs:{Display:'15.6" 3.5K OLED 60Hz',Chip:'Intel Core Ultra 9',GPU:'RTX 4070 8GB',Memory:'Up to 64GB DDR5',Storage:'Up to 2TB NVMe',Battery:'86Wh',Weight:'1.86kg'},
+   tags:['OLED Display','RTX 4070','CNC Aluminum'],
+   images:['https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600&q=80'],
+   reviewList:[{name:'Paul T.',date:'Jul 2024',stars:5,text:'The OLED display is absolutely stunning. Colors pop and blacks are deep. Great for creative work.'},
+               {name:'Rachel N.',date:'Aug 2024',stars:4,text:'Excellent build quality and performance. Fan noise can be loud under load but it\'s powerful.'}]},
+
+  {id:9,brand:'Lenovo',name:'ThinkPad X1 Carbon Gen 12',category:'laptops',price:1549,original:1799,sku:'LNV-X1C-G12-512-BLK',emoji:'💻',
+   colors:['Deep Black','Storm Grey'],storage:['512GB SSD','1TB SSD'],
+   rating:4.7,reviews:654,stock:'in',qty:23,ship:'3-5 days',warranty:'3yr Lenovo Premier',badge:'sale',
+   desc:'The legendary ThinkPad X1 Carbon is the gold standard for business laptops. Intel Core Ultra 7 processor, Intel Evo certification, MIL-SPEC durability tested, and under 1.12kg. Up to 15 hours of battery with Rapid Charge.',
+   specs:{Display:'14" 2.8K OLED',Chip:'Intel Core Ultra 7',Memory:'Up to 64GB LPDDR5',Battery:'Up to 15hrs',Storage:'512GB–2TB SSD',Ports:'2x TB4, 2x USB-A, HDMI',Weight:'1.12kg'},
+   tags:['MIL-SPEC','15hr Battery','1.12kg','Evo Certified'],
+   images:['https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80'],
+   reviewList:[{name:'Karen L.',date:'May 2024',stars:5,text:'Perfect business laptop. Lightweight, incredible keyboard, and the ThinkPad reliability is second to none.'},
+               {name:'Robert W.',date:'Jun 2024',stars:5,text:'Dropped it twice and it survived. The durability testing isn\'t marketing — this thing is built to last.'}]},
+
+  {id:10,brand:'ASUS',name:'ROG Zephyrus G16 2024',category:'laptops',price:2199,original:2499,sku:'ASU-ROG-G16-2024-RX',emoji:'💻',
+   colors:['Eclipse Gray','Platinum White'],storage:['1TB SSD','2TB SSD'],
+   rating:4.7,reviews:543,stock:'low',qty:7,ship:'3-7 days',warranty:'2yr ASUS ROG',badge:'low',
+   desc:'The ROG Zephyrus G16 is an ultra-premium gaming laptop disguised as a creative powerhouse. AMD Ryzen 9 + RTX 4090, the breathtaking 2560x1600 240Hz OLED display, and a whisper-quiet AniMe Matrix LED lid.',
+   specs:{Display:'16" QHD+ OLED 240Hz',Chip:'AMD Ryzen 9 8945H',GPU:'RTX 4090 16GB',Memory:'32GB DDR5',Storage:'1TB–2TB PCIe 5',Battery:'90Wh',Weight:'1.85kg'},
+   tags:['RTX 4090','OLED 240Hz','AniMe LED','Slim 18mm'],
+   images:['https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80'],
+   reviewList:[{name:'Ethan K.',date:'Mar 2024',stars:5,text:'The OLED display at 240Hz is simply incredible for gaming. RTX 4090 handles everything maxed out.'},
+               {name:'Yuki S.',date:'Apr 2024',stars:4,text:'Gaming beast in a thin package. Gets warm but performance is unmatched.'}]},
+
+  {id:11,brand:'HP',name:'Spectre x360 14" OLED',category:'laptops',price:1449,original:1649,sku:'HP-SPX360-14-OLED-SLV',emoji:'💻',
+   colors:['Nightfall Black','Natural Silver','Nocturne Blue'],storage:['512GB SSD','1TB SSD'],
+   rating:4.5,reviews:421,stock:'in',qty:31,ship:'2-5 days',warranty:'1yr HP+',badge:'sale',
+   desc:'HP\'s flagship 2-in-1 convertible with a gorgeous 2.8K OLED touchscreen. Intel Core Ultra 7, 360° hinge for tablet and tent modes. Includes HP Tilt Pen. Premium gem-cut aluminum design with an iris scanner.',
+   specs:{Display:'14" 2.8K OLED Touch',Chip:'Intel Core Ultra 7',Memory:'16GB–32GB LPDDR5',Battery:'Up to 17hrs',Storage:'512GB–2TB SSD',Ports:'2x TB4, 1x USB-A, MicroSD',Weight:'1.41kg'},
+   tags:['2-in-1','OLED Touch','HP Pen Included','Iris Scanner'],
+   images:['https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80'],
+   reviewList:[{name:'Anna P.',date:'Aug 2024',stars:5,text:'Perfect all-rounder. I use it as a tablet for sketching and a laptop for coding. The OLED screen is gorgeous.'},
+               {name:'Mark J.',date:'Sep 2024',stars:4,text:'Great 2-in-1. The pen works really well and build quality is excellent. Gets slightly warm.'}]},
+
+  // AUDIO
+  {id:12,brand:'Sony',name:'WH-1000XM5',category:'audio',price:349,original:399,sku:'SNY-WH1000XM5-BLK',emoji:'🎧',
+   colors:['Black','Silver','Midnight Blue'],storage:[],
+   rating:4.8,reviews:5234,stock:'in',qty:89,ship:'1-3 days',warranty:'1yr Sony',badge:'hot',
+   desc:'The definitive noise-cancelling headphones. Industry-leading noise cancellation with 8 microphones and 2 processors. 30-hour battery life. Speak-to-Chat automatically pauses music when you speak. Multipoint Bluetooth for 2 devices simultaneously.',
+   specs:{Driver:'30mm','Noise Cancel':'Industry Leading',Battery:'30hrs (ANC on)',Charging:'3.5hrs (USB-C)',Bluetooth:'5.2 Multipoint',Weight:'250g','Foldable':'No'},
+   tags:['30hr Battery','Multipoint BT','Speak-to-Chat','USB-C'],
+   images:['https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600&q=80','https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80'],
+   reviewList:[{name:'Lisa H.',date:'Jun 2024',stars:5,text:'The noise cancellation is phenomenal. I can wear these on flights and completely forget I\'m on a plane.'},
+               {name:'Omar S.',date:'Jul 2024',stars:5,text:'Best headphones I\'ve ever owned. Sound quality is incredible and they\'re comfortable for all-day wear.'},
+               {name:'Fiona C.',date:'May 2024',stars:4,text:'Excellent ANC and sound, but I preferred the XM4 for foldability. Still 9/10 headphones.'},
+               {name:'Jake M.',date:'Aug 2024',stars:5,text:'Multipoint Bluetooth is a game-changer. Switch between laptop and phone seamlessly.'}]},
+
+  {id:13,brand:'Apple',name:'AirPods Pro (2nd Gen)',category:'audio',price:249,original:279,sku:'APL-APP2-USB-C-WHT',emoji:'🎧',
+   colors:['White (USB-C)'],storage:[],
+   rating:4.7,reviews:8921,stock:'in',qty:134,ship:'1-3 days',warranty:'1yr Apple',badge:'sale',
+   desc:'AirPods Pro 2nd gen with USB-C and a host of new features: Adaptive Audio blends Transparency and ANC automatically. Conversation Awareness drops volume when you talk. Up to 6hrs playback, 30hrs with case. H2 chip.',
+   specs:{Chip:'Apple H2','ANC':'Adaptive Audio',Battery:'6hrs (30hrs case)',Charging:'USB-C / MagSafe',Bluetooth:'Bluetooth 5.3',IPRating:'IP54','Finding':'Precision Finding'},
+   tags:['Adaptive ANC','USB-C','MagSafe','IP54'],
+   images:['https://images.unsplash.com/photo-1606741965429-02919ef9f1b1?w=600&q=80'],
+   reviewList:[{name:'Nina P.',date:'Sep 2024',stars:5,text:'Adaptive Audio is a revelation. I barely have to think about ANC settings anymore — it just works.'},
+               {name:'Tom G.',date:'Oct 2024',stars:4,text:'Best earbuds for iPhone users. Deep Apple ecosystem integration makes them unbeatable.'}]},
+
+  {id:14,brand:'JBL',name:'Charge 6',category:'audio',price:179,original:199,sku:'JBL-CHG6-BLK-IP67',emoji:'🔊',
+   colors:['Black','Blue','Red','Squad','Forest Green'],storage:[],
+   rating:4.7,reviews:2341,stock:'in',qty:78,ship:'2-4 days',warranty:'1yr JBL',badge:'new',
+   desc:'JBL Charge 6 delivers powerful 360° sound with deep bass from two 52mm drivers and two passive radiators. IP67 rated for water and dust resistance. Built-in 20,000mAh powerbank charges your phone. 24-hour playtime.',
+   specs:{Drivers:'2x 52mm + 2 Passive',Battery:'24hrs',Charging:'USB-C Fast Charge',Bluetooth:'5.3','Power Bank':'20,000mAh',IPRating:'IP67',Weight:'960g'},
+   tags:['IP67','Powerbank','360° Sound','24hr Battery'],
+   images:['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80'],
+   reviewList:[{name:'Alex T.',date:'Oct 2024',stars:5,text:'Bass hits incredibly hard for the size. IP67 rating means I don\'t worry at the pool or beach.'},
+               {name:'Mia C.',date:'Nov 2024',stars:4,text:'Great speaker, the powerbank function saved me at a festival. Slightly heavier than expected but worth it.'}]},
+
+  {id:15,brand:'Sony',name:'LinkBuds S',category:'audio',price:149,original:199,sku:'SNY-LBS-WHT-WF',emoji:'🎧',
+   colors:['White','Black','Ecru'],storage:[],
+   rating:4.5,reviews:1123,stock:'in',qty:55,ship:'2-4 days',warranty:'1yr Sony',badge:'sale',
+   desc:'Sony\'s lightest noise-cancelling earbuds. Just 4.8g per bud with integrated processor V1 for industry-leading noise cancellation in a compact package. IPX4 rated. Multipoint connection. 6hr playback + 14hr case.',
+   specs:{Weight:'4.8g/bud',Battery:'6hrs + 14hrs case',Bluetooth:'5.2 Multipoint','ANC':'Sony LDAC',IPRating:'IPX4',Codec:'LDAC/AAC/SBC',Chip:'Integrated V1'},
+   tags:['4.8g Lightest','Multipoint','LDAC','IPX4'],
+   images:['https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600&q=80'],
+   reviewList:[{name:'Dave R.',date:'Jul 2024',stars:5,text:'So light I forget they\'re in my ears. ANC is impressive for such tiny earbuds.'},
+               {name:'Jess K.',date:'Aug 2024',stars:4,text:'Great sound quality, especially with LDAC. Comfortable fit and decent ANC.'}]},
+
+  {id:16,brand:'Bose',name:'QuietComfort Ultra Headphones',category:'audio',price:429,original:449,sku:'BOS-QCUH-BLK-ANC',emoji:'🎧',
+   colors:['Black','White Smoke','Sandstone'],storage:[],
+   rating:4.7,reviews:1567,stock:'in',qty:43,ship:'1-3 days',warranty:'1yr Bose',badge:'hot',
+   desc:'Bose\'s best headphones ever. World-class noise cancellation, CustomTune sound calibration that adjusts to your ear anatomy, and Immersive Audio spatial sound. 24-hour battery. Premium foldable design.',
+   specs:{Battery:'24hrs ANC on',Charging:'USB-C 2.5hr',Bluetooth:'5.3 Multipoint','ANC':'World-class',Weight:'250g','Foldable':'Yes',Codec:'aptX Adaptive'},
+   tags:['CustomTune','Spatial Audio','Foldable','24hr Battery'],
+   images:['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80'],
+   reviewList:[{name:'Sam W.',date:'Sep 2024',stars:5,text:'These compete directly with Sony XM5. Immersive Audio feature is mind-blowing for music and movies.'},
+               {name:'Lucy F.',date:'Oct 2024',stars:4,text:'Premium build and incredible ANC. Very comfortable. The price is steep but they\'re worth it.'}]},
+
+  // GAMING
+  {id:17,brand:'Sony',name:'PlayStation 5 Slim',category:'gaming',price:449,original:499,sku:'SNY-PS5-SLIM-WHT-825',emoji:'🎮',
+   colors:['White','Black (Disc)','White (Digital)'],storage:['825GB SSD'],
+   rating:4.8,reviews:3456,stock:'low',qty:9,ship:'3-7 days',warranty:'1yr Sony',badge:'low',
+   desc:'The PS5 Slim is 30% smaller than the original while delivering the same next-gen gaming experience. Custom 825GB SSD for near-instant loading, DualSense haptic feedback, and 4K gaming at up to 120fps. Includes DualSense controller.',
+   specs:{CPU:'AMD Zen 2 8-core',GPU:'AMD RDNA 2 10.3 TFLOPS',Storage:'825GB Custom SSD',Display:'4K 120fps / 8K',Ray:'Ray Tracing',Audio:'3D Tempest Audio',Weight:'3.2kg'},
+   tags:['4K 120fps','Ray Tracing','DualSense','3D Audio'],
+   images:['https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=600&q=80'],
+   reviewList:[{name:'Tyler B.',date:'Nov 2024',stars:5,text:'The size reduction is significant without losing any performance. DualSense haptics still amaze me.'},
+               {name:'Ashley W.',date:'Dec 2024',stars:5,text:'Great under the TV. Loading times are basically non-existent. Best PlayStation yet.'}]},
+
+  {id:18,brand:'Microsoft',name:'Xbox Series X',category:'gaming',price:499,original:499,sku:'XBX-SX-BLK-1TB-STD',emoji:'🎮',
+   colors:['Carbon Black'],storage:['1TB SSD','2TB SSD'],
+   rating:4.7,reviews:2123,stock:'in',qty:18,ship:'2-5 days',warranty:'1yr Microsoft',badge:'new',
+   desc:'The most powerful Xbox ever. 12 teraflops of GPU performance. Xbox Velocity Architecture for near-instant loading. Quick Resume lets you switch between multiple games. Play Xbox 360 and original Xbox games via backward compatibility.',
+   specs:{CPU:'AMD Zen 2 8-core',GPU:'AMD RDNA 2 12 TFLOPS',Storage:'1TB Custom NVMe',Display:'4K 120fps / 8K',Ray:'Ray Tracing',Audio:'Dolby Atmos',Weight:'4.45kg'},
+   tags:['12 TFLOPS','Quick Resume','Game Pass','Backward Compat'],
+   images:['https://images.unsplash.com/photo-1621259182978-fbf93132d53d?w=600&q=80'],
+   reviewList:[{name:'Brad C.',date:'Sep 2024',stars:5,text:'Game Pass Ultimate is incredible value. Quick Resume is a feature I now can\'t live without.'},
+               {name:'Leah M.',date:'Oct 2024',stars:4,text:'Powerful console. Game Pass library is massive. Some exclusives missing vs PS5 but overall great.'}]},
+
+  {id:19,brand:'Nintendo',name:'Switch OLED',category:'gaming',price:349,original:349,sku:'NTD-SWI-OLED-WHT',emoji:'🎮',
+   colors:['White','Neon Red/Blue','Splatoon Edition'],storage:['64GB Internal + MicroSD'],
+   rating:4.8,reviews:6789,stock:'in',qty:45,ship:'1-3 days',warranty:'1yr Nintendo',badge:'hot',
+   desc:'Nintendo Switch OLED features a vivid 7-inch OLED screen, enhanced audio for handheld mode, a wide adjustable stand, and 64GB internal storage. Seamlessly switch between TV, tabletop, and handheld gaming modes.',
+   specs:{Screen:'7" OLED',CPU:'NVIDIA Custom Tegra',Storage:'64GB + MicroSD',Battery:'4.5–9hrs',Dock:'TV Mode (1080p)',Handheld:'720p OLED',Weight:'320g'},
+   tags:['7" OLED','3-in-1 Modes','Portable','Joy-Con'],
+   images:['https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=600&q=80'],
+   reviewList:[{name:'Kim D.',date:'Apr 2024',stars:5,text:'Best Nintendo console. The OLED screen is gorgeous for handheld gaming. Kids love it.'},
+               {name:'Freddie T.',date:'May 2024',stars:5,text:'Zelda TOTK on this display is stunning. Portability is unmatched.'}]},
+
+  {id:20,brand:'ASUS',name:'ROG Ally X',category:'gaming',price:799,original:899,sku:'ASU-ROGALLYX-512-BLK',emoji:'🎮',
+   colors:['Black'],storage:['512GB SSD','1TB SSD'],
+   rating:4.5,reviews:765,stock:'in',qty:21,ship:'3-5 days',warranty:'2yr ASUS ROG',badge:'new',
+   desc:'The ROG Ally X is ASUS\'s premium Windows gaming handheld. AMD Z1 Extreme processor, 7" 1080p 120Hz display, and ROG XG Mobile eGPU support for supercharged gaming at home. 24Wh battery with 65W USB-C charging.',
+   specs:{Display:'7" 1080p 120Hz',CPU:'AMD Z1 Extreme',GPU:'AMD RDNA 3 iGPU',Memory:'24GB LPDDR5',Storage:'512GB–1TB PCIe 4',Battery:'80Wh',OS:'Windows 11'},
+   tags:['Windows Gaming','120Hz','eGPU Support','24GB RAM'],
+   images:['https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600&q=80'],
+   reviewList:[{name:'Gamer01',date:'Jul 2024',stars:4,text:'Amazing portable gaming PC. Runs all my Steam games great. Battery could be better but 80Wh is an improvement.'},
+               {name:'HannaK',date:'Aug 2024',stars:5,text:'This replaces my gaming laptop for travel. The 120Hz screen and performance are incredible.'}]},
+
+  {id:21,brand:'Sony',name:'DualSense Edge Controller',category:'gaming',price:199,original:219,sku:'SNY-DSE-WHT-PS5',emoji:'🎮',
+   colors:['White'],storage:[],
+   rating:4.6,reviews:1234,stock:'in',qty:37,ship:'1-3 days',warranty:'1yr Sony',badge:'sale',
+   desc:'Sony\'s premium esports controller for PS5 and PC. Swappable back buttons, adjustable trigger stops, interchangeable stick caps and gate adapters. Remap controls and save profiles. Braided USB-C cable included.',
+   specs:{Haptics:'Advanced Haptics',Triggers:'Adaptive + Adjustable Stop',Battery:'12hrs',Charging:'USB-C',Profile:'3 Profiles',BackPaddles:'Removable',Weight:'325g'},
+   tags:['Swappable Parts','Esports Pro','Haptic Feedback','Trigger Stops'],
+   images:['https://images.unsplash.com/photo-1593118247619-e2d6f056869e?w=600&q=80'],
+   reviewList:[{name:'Pro_Gamer',date:'Jun 2024',stars:5,text:'The trigger stops are game-changing for FPS games. Build quality is excellent.'},
+               {name:'CasualPlayer',date:'Jul 2024',stars:4,text:'Great controller but pricey. The customization is genuinely useful.'}]},
+
+  // CAMERAS
+  {id:22,brand:'Canon',name:'EOS R6 Mark II',category:'cameras',price:2499,original:2799,sku:'CAN-EOSR6II-BDY',emoji:'📷',
+   colors:['Black'],storage:[],
+   rating:4.8,reviews:876,stock:'in',qty:14,ship:'3-7 days',warranty:'1yr Canon',badge:'hot',
+   desc:'Canon\'s best all-around mirrorless camera. 40fps burst shooting, 6K RAW video, dual-pixel CMOS AF II covers 100% of the frame. Subject tracking works for people, animals, and vehicles. Weather-sealed body.',
+   specs:{Sensor:'24.2MP Full-Frame CMOS',AF:'Dual Pixel CMOS AF II',Burst:'40fps (Electronic)',Video:'6K RAW / 4K 60fps',Stabilization:'8-stop IBIS',Battery:'580 shots',Weight:'670g'},
+   tags:['40fps','6K RAW','IBIS 8-stop','Weather Sealed'],
+   images:['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80'],
+   reviewList:[{name:'Photo_Pro',date:'Aug 2024',stars:5,text:'Incredible autofocus — tracks subjects flawlessly even in low light. The 40fps burst is unreal for sports.'},
+               {name:'VideoPro',date:'Sep 2024',stars:5,text:'6K RAW video is stunning. The in-body stabilization means I rarely need a gimbal.'}]},
+
+  {id:23,brand:'Sony',name:'Alpha A7 IV',category:'cameras',price:2499,original:2799,sku:'SNY-A7IV-BDY-FE',emoji:'📷',
+   colors:['Black'],storage:[],
+   rating:4.7,reviews:1123,stock:'in',qty:11,ship:'3-7 days',warranty:'1yr Sony',badge:'sale',
+   desc:'Sony A7 IV is the benchmark full-frame mirrorless camera for photography and video. 33MP back-illuminated sensor, 759-point phase detect AF, 10fps burst, and 4K 60fps video with full pixel readout. Dual CFexpress / SD slots.',
+   specs:{Sensor:'33MP BSI CMOS',AF:'759-point Phase Detect',Burst:'10fps',Video:'4K 60fps (Full Frame)',Stabilization:'5.5-stop IBIS',Battery:'520 shots',Weight:'658g'},
+   tags:['33MP','Real-time Tracking','4K 60fps','Dual Card Slots'],
+   images:['https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80'],
+   reviewList:[{name:'Photographer',date:'May 2024',stars:5,text:'The 33MP sensor captures incredible detail. AF tracking is Sony\'s best in class. Fantastic camera.'},
+               {name:'VideoMaker',date:'Jun 2024',stars:4,text:'Great hybrid camera. 4K 60fps is smooth and clean. Build quality is excellent.'}]},
+
+  {id:24,brand:'DJI',name:'Mini 4 Pro Drone',category:'cameras',price:759,original:899,sku:'DJI-MINI4P-RC2-GRN',emoji:'📷',
+   colors:['Gray (with RC2 Controller)','Gray (with RC-N2)'],storage:[],
+   rating:4.7,reviews:934,stock:'in',qty:26,ship:'3-5 days',warranty:'1yr DJI',badge:'sale',
+   desc:'DJI\'s best compact drone. 1/1.3" CMOS sensor shoots 4K 100fps and 48MP photos. Omnidirectional obstacle sensing. ActiveTrack 360° follows your subject around obstacles. Under 249g so no registration needed in most countries.',
+   specs:{Weight:'<249g',Sensor:'1/1.3" CMOS 48MP',Video:'4K 100fps / 4K HDR',Range:'20km transmission',FlightTime:'34min max',Wind:'Level 7 resistance',Obstacle:'Omnidirectional'},
+   tags:['249g Reg-Free','Omnidirectional ACS','ActiveTrack 360','34min Flight'],
+   images:['https://images.unsplash.com/photo-1551702090-2ddd2bc30e96?w=600&q=80'],
+   reviewList:[{name:'Pilot22',date:'Sep 2024',stars:5,text:'This is my 4th DJI drone and the best yet. 4K 100fps is amazing for cinematic slow-mo. Obstacle avoidance is superb.'},
+               {name:'Travel_Photo',date:'Oct 2024',stars:5,text:'Perfect travel drone. Under 249g means no FAA registration hassle. Image quality is incredible.'}]},
+
+  {id:25,brand:'GoPro',name:'HERO13 Black',category:'cameras',price:399,original:449,sku:'GPR-H13B-BLK-HNDST',emoji:'📷',
+   colors:['Black'],storage:[],
+   rating:4.6,reviews:2341,stock:'in',qty:48,ship:'1-3 days',warranty:'1yr GoPro',badge:'sale',
+   desc:'GoPro HERO13 Black is the most versatile action camera ever. New HB2 lens and IR filter for flare-free footage. 5.3K 60fps video. GPS enabled. Water resistant to 33ft without a case. Comes with all-new Enduro battery.',
+   specs:{Video:'5.3K 60fps / 4K 120fps',Photo:'27MP',Stabilization:'HyperSmooth 6.0',Waterproof:'33ft (10m)',GPS:'Yes',Battery:'2.5hrs (Enduro)',Lens:'HB2 + IR Filter'},
+   tags:['5.3K 60fps','HyperSmooth 6.0','33ft Waterproof','GPS'],
+   images:['https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&q=80'],
+   reviewList:[{name:'Surfer2024',date:'Oct 2024',stars:5,text:'Best action camera for surfing. HyperSmooth 6.0 is insane — footage looks gimbal stabilized.'},
+               {name:'HikerBlog',date:'Nov 2024',stars:4,text:'Great GPS tracking feature for hiking. Video quality is top-tier for an action cam.'}]},
+
+  // WEARABLES
+  {id:26,brand:'Apple',name:'Apple Watch Ultra 2',category:'wearables',price:799,original:799,sku:'APL-AWULTRA2-49-ORG',emoji:'⌚',
+   colors:['Natural Titanium','Black Titanium'],storage:[],
+   rating:4.8,reviews:1432,stock:'in',qty:29,ship:'2-4 days',warranty:'1yr Apple',badge:'hot',
+   desc:'The most capable Apple Watch for athletes and adventurers. 49mm titanium case is built for extreme conditions. Precision dual-frequency GPS, 36-hour battery life in normal use, and 72-hour battery in Low Power Mode. 2000 nit display.',
+   specs:{Display:'49mm MicroLED 2000nits',Chip:'S9 SiP',Battery:'36hrs / 72hrs LPM',GPS:'Dual-Frequency L1+L5',Depth:'100m water rating',OS:'watchOS 11',Weight:'61.4g'},
+   tags:['36hr Battery','100m Waterproof','Dual GPS','2000nit Display'],
+   images:['https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80'],
+   reviewList:[{name:'Triathlete',date:'Sep 2024',stars:5,text:'This watch is a beast for triathlon. GPS accuracy is unmatched and the battery gets through any race.'},
+               {name:'Hiker_Pro',date:'Oct 2024',stars:5,text:'Tested in -15°C conditions and it performed perfectly. The precise GPS is invaluable for backcountry.'}]},
+
+  {id:27,brand:'Samsung',name:'Galaxy Watch 7',category:'wearables',price:299,original:349,sku:'SAM-GW7-44-SLV-BLE',emoji:'⌚',
+   colors:['Cream','Green','Silver','Dark Green'],storage:[],
+   rating:4.5,reviews:876,stock:'in',qty:54,ship:'2-4 days',warranty:'1yr Samsung',badge:'new',
+   desc:'Galaxy Watch 7 features the world\'s first 3nm chip in a smartwatch, providing more processing power and efficiency. Advanced health sensors include BioActive, blood glucose trend monitoring, and race-ready training coaching.',
+   specs:{Display:'1.5" Super AMOLED',Chip:'3nm Exynos W1000',Battery:'40hrs (normal mode)',GPS:'Dual-frequency GPS',Health:'BioActive + Glucose',OS:'Wear OS 5',Weight:'33.8g'},
+   tags:['3nm Chip','Blood Glucose','40hr Battery','AI Coaching'],
+   images:['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80'],
+   reviewList:[{name:'Fitness_Fan',date:'Aug 2024',stars:5,text:'The blood glucose trend monitoring is incredibly useful for managing my diet. Best health watch out there.'},
+               {name:'RunnerMike',date:'Sep 2024',stars:4,text:'AI coaching is genuinely helpful. Training plans adapt based on my recovery. Excellent watch.'}]},
+
+  {id:28,brand:'Fitbit',name:'Charge 6',category:'wearables',price:159,original:179,sku:'FIT-CHG6-BLK-BND',emoji:'⌚',
+   colors:['Obsidian Black','Coral Red','Porcelain','Storm Blue'],storage:[],
+   rating:4.4,reviews:3241,stock:'in',qty:92,ship:'1-3 days',warranty:'1yr Google',badge:'sale',
+   desc:'Fitbit Charge 6 brings Google services to the most popular fitness tracker. ECG app, continuous EDA scan, Google Maps navigation on wrist, and Google Wallet payments. Premium stainless steel frame.',
+   specs:{Display:'AMOLED Color',Battery:'7 days',GPS:'Built-in',Health:'ECG, EDA, SpO2, HR','Google Pay':'Yes',Water:'50m',OS:'Fitbit OS'},
+   tags:['7 Day Battery','ECG','Google Maps','Google Pay'],
+   images:['https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=600&q=80'],
+   reviewList:[{name:'HealthNerd',date:'Jul 2024',stars:4,text:'Best fitness tracker for the price. ECG feature detected an irregular heartbeat — genuinely useful.'},
+               {name:'CasualFit',date:'Aug 2024',stars:5,text:'Simple, effective, and Google Pay works everywhere. Perfect everyday tracker.'}]},
+
+  // ACCESSORIES
+  {id:29,brand:'Logitech',name:'MX Master 3S',category:'accessories',price:99,original:109,sku:'LOG-MXM3S-GBLK-USB',emoji:'🖱',
+   colors:['Graphite','Pale Gray','Midnight Tonal'],storage:[],
+   rating:4.8,reviews:4521,stock:'in',qty:156,ship:'1-3 days',warranty:'2yr Logitech',badge:'hot',
+   desc:'The MX Master 3S is the pinnacle of productivity mice. 8K DPI MagSpeed electromagnetic scroll wheel flicks through thousands of rows in seconds. Whisper-quiet clicks. 70-day battery. Works across up to 3 computers with Easy-Switch.',
+   specs:{DPI:'200–8,000 DPI',Battery:'70 days',Charging:'USB-C',Scroll:'MagSpeed Electromagnetic',Connection:'Logi Bolt + Bluetooth',Buttons:'7',Weight:'141g'},
+   tags:['MagSpeed Scroll','70-Day Battery','Multi-Device','USB-C'],
+   images:['https://images.unsplash.com/photo-1527814050087-3793815479db?w=600&q=80'],
+   reviewList:[{name:'Designer_Pro',date:'Jun 2024',stars:5,text:'Best mouse I\'ve ever used. MagSpeed scrolling through design files is incredibly satisfying.'},
+               {name:'Coder_Dev',date:'Jul 2024',stars:5,text:'The Easy-Switch feature lets me control 3 computers effortlessly. 70-day battery is no joke.'}]},
+
+  {id:30,brand:'Logitech',name:'MX Keys S',category:'accessories',price:109,original:119,sku:'LOG-MXKEYS-S-GRP',emoji:'⌨️',
+   colors:['Graphite','Pale Gray','Rose'],storage:[],
+   rating:4.6,reviews:2134,stock:'in',qty:87,ship:'2-4 days',warranty:'2yr Logitech',badge:'sale',
+   desc:'MX Keys S features Smart Illumination that adapts to ambient light, per-key backlight with RGB-like precision. Smart Actions automate complex tasks on one keypress. 10-day battery with backlight, 5 months without.',
+   specs:{Layout:'Full-size',Battery:'10 days (backlit)',Charging:'USB-C',Backlight:'Per-key smart',Connection:'Logi Bolt + Bluetooth',Pairing:'3 devices',Weight:'810g'},
+   tags:['Smart Backlight','Smart Actions','USB-C','3-Device Pairing'],
+   images:['https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80'],
+   reviewList:[{name:'Office_Worker',date:'May 2024',stars:5,text:'The best typing experience in any keyboard. Smart Actions are a productivity game-changer.'},
+               {name:'Writer_Pro',date:'Jun 2024',stars:4,text:'Comfortable, quiet, and the smart backlight is thoughtful. Pairs seamlessly with Mac and Windows.'}]},
+
+  {id:31,brand:'Samsung',name:'T9 Portable SSD 4TB',category:'accessories',price:319,original:399,sku:'SAM-T9-4TB-BLK-USB4',emoji:'💾',
+   colors:['Beige','Black'],storage:['1TB','2TB','4TB'],
+   rating:4.7,reviews:892,stock:'in',qty:33,ship:'1-3 days',warranty:'3yr Samsung',badge:'sale',
+   desc:'Samsung T9 is a rugged portable SSD with USB 3.2 Gen 2x2 speeds up to 2,000MB/s. IP65 rated for dust and water. Dynamic Thermal Guard keeps it cool. AES 256-bit encryption. Works with PC, Mac, Android, and PS5.',
+   specs:{Speed:'2,000MB/s read',Interface:'USB 3.2 Gen 2x2',Capacity:'1TB–4TB',IPRating:'IP65',Encryption:'AES 256-bit',Compatible:'PC/Mac/Android/PS5',Warranty:'3yr Limited'},
+   tags:['2000MB/s','IP65','AES 256-bit','PS5 Compatible'],
+   images:['https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80'],
+   reviewList:[{name:'FilmMaker',date:'Aug 2024',stars:5,text:'Editing 4K RAW footage directly from this SSD. Speeds are consistently fast and it\'s built like a tank.'},
+               {name:'BackupFan',date:'Sep 2024',stars:4,text:'IP65 rating is reassuring. Great speeds and the 4TB capacity is fantastic for the price.'}]},
+
+  {id:32,brand:'Apple',name:'MagSafe Charger 15W',category:'accessories',price:39,original:39,sku:'APL-MAGSAFE-15W-WHT',emoji:'🔌',
+   colors:['White'],storage:[],
+   rating:4.5,reviews:6789,stock:'in',qty:312,ship:'1-3 days',warranty:'1yr Apple',badge:null,
+   desc:'Official Apple MagSafe Charger delivers 15W fast charging to iPhone 12 and later when paired with a 20W+ USB-C adapter. Magnetically aligns perfectly every time. Works with MagSafe cases and accessories.',
+   specs:{Power:'15W (with 20W+ adapter)',Compatibility:'iPhone 12+',Cable:'1m USB-C to MagSafe',Magnetic:'Magnet Array Alignment',Standard:'Qi2 Compatible',Certification:'Apple Certified',Warranty:'1yr Apple'},
+   tags:['15W Fast Charge','Magnetic Align','Qi2 Compatible','1m Cable'],
+   images:['https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=600&q=80'],
+   reviewList:[{name:'iPhone_User',date:'Oct 2024',stars:5,text:'Works perfectly and the magnetic alignment means it snaps on without looking.'},
+               {name:'Minimalist_Fan',date:'Nov 2024',stars:4,text:'Clean design, charges well. Wish the cable was longer but it works great.'}]},
+
+  {id:33,brand:'Anker',name:'Nano 120W GaN Charger',category:'accessories',price:65,original:75,sku:'ANK-A2343-120W-BLK',emoji:'🔌',
+   colors:['Black','White'],storage:[],
+   rating:4.7,reviews:3456,stock:'in',qty:178,ship:'1-3 days',warranty:'18mo Anker',badge:'sale',
+   desc:'Anker\'s 120W GaN charger fits in your palm but charges a MacBook Pro full-speed and your iPhone simultaneously. Three ports: 2x USB-C + 1x USB-A. GaN III technology runs 30% cooler than traditional chargers.',
+   specs:{Power:'120W total',Ports:'2x USB-C + 1x USB-A',Port1:'65W USB-C PD',Port2:'45W USB-C PD',Port3:'12W USB-A',Technology:'GaN III',Weight:'104g'},
+   tags:['120W Total','3 Ports','GaN III','Travel Size'],
+   images:['https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?w=600&q=80'],
+   reviewList:[{name:'Travel_Pro',date:'Sep 2024',stars:5,text:'One charger replaced 3 adapters in my bag. Charges MacBook Pro at full speed simultaneously with 2 other devices.'},
+               {name:'Remote_Work',date:'Oct 2024',stars:5,text:'Incredible how small this is for 120W. GaN technology really works — barely gets warm.'}]},
+
+  {id:34,brand:'Logitech',name:'C920x HD Pro Webcam',category:'accessories',price:79,original:99,sku:'LOG-C920X-HDPRO-BLK',emoji:'📸',
+   colors:['Black'],storage:[],
+   rating:4.6,reviews:8934,stock:'in',qty:245,ship:'1-3 days',warranty:'3yr Logitech',badge:'sale',
+   desc:'The Logitech C920x is the most popular streaming and video calling webcam. Full 1080p at 30fps, dual stereo mics with noise cancellation, automatic light correction. Works with every major streaming and conferencing platform.',
+   specs:{Video:'1080p 30fps / 720p 60fps',FOV:'78° diagonal',Mic:'Dual stereo + noise cancel',Focus:'Autofocus',Light:'Auto light correction',Mount:'Universal clip',Compatibility:'Windows/Mac/ChromeOS'},
+   tags:['1080p 30fps','Dual Mics','Auto Light Correction','Universal Clip'],
+   images:['https://images.unsplash.com/photo-1593642634524-b40b5baae6bb?w=600&q=80'],
+   reviewList:[{name:'Streamer_Pro',date:'Jul 2024',stars:5,text:'Best webcam at this price. Image quality is excellent and auto light correction saves me in bad lighting.'},
+               {name:'Remote_Mgr',date:'Aug 2024',stars:4,text:'Crystal clear on video calls. The dual mics make my voice sound professional. Great value.'}]},
+
+  {id:35,brand:'Apple',name:'AirTag 4-Pack',category:'accessories',price:99,original:119,sku:'APL-AIRTAG-4PK-WHT',emoji:'🏷️',
+   colors:['White'],storage:[],
+   rating:4.6,reviews:12345,stock:'in',qty:267,ship:'1-3 days',warranty:'1yr Apple',badge:'sale',
+   desc:'Keep track of your items with Apple AirTag. Leverages the Find My network of over 2 billion Apple devices. Precision Finding with Ultra Wideband chip guides you directly to your item within 30 feet. One-year battery life.',
+   specs:{Chip:'Apple U1 (Ultra Wideband)',Battery:'CR2032 1yr life',IPRating:'IP67',Network:'Find My (2B+ devices)',Precision:'Precision Finding <30ft',Sound:'Built-in speaker',Weight:'11g each'},
+   tags:['Precision Finding','IP67','Find My Network','1yr Battery'],
+   images:['https://images.unsplash.com/photo-1641524931024-93f17bfca3e0?w=600&q=80'],
+   reviewList:[{name:'Lost_Things',date:'Jun 2024',stars:5,text:'Found my lost keys 3 times. Precision Finding literally walked me to them. Absolutely essential.'},
+               {name:'Traveler_X',date:'Jul 2024',stars:4,text:'Great for luggage tracking. The network coverage is incredible — even found a bag in another country.'}]},
+
+  // MORE PRODUCTS
+  {id:36,brand:'Apple',name:'iPad Pro 13" M4',category:'tablets',price:1299,original:1399,sku:'APL-IPADPRO13-M4-256',emoji:'📱',
+   colors:['Silver','Space Black'],storage:['256GB','512GB','1TB','2TB'],
+   rating:4.8,reviews:1123,stock:'in',qty:31,ship:'2-4 days',warranty:'1yr Apple',badge:'new',
+   desc:'The thinnest Apple product ever made at just 5.1mm. M4 chip with a Neural Engine. Stunning Ultra Retina XDR OLED display with 1000 nits full screen brightness and tandem OLED technology. Apple Pencil Pro support.',
+   specs:{Display:'13" Ultra Retina XDR OLED',Chip:'Apple M4',Memory:'8GB–16GB',Storage:'256GB–2TB',Battery:'Up to 10hrs',Connectivity:'Wi-Fi 6E + 5G',Weight:'579g'},
+   tags:['5.1mm Thin','Tandem OLED','M4 Chip','Apple Pencil Pro'],
+   images:['https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=600&q=80'],
+   reviewList:[{name:'Artist_Pro',date:'Nov 2024',stars:5,text:'The OLED display with Pencil Pro is the best drawing experience on any device. M4 performance is overkill in a good way.'},
+               {name:'Student22',date:'Dec 2024',stars:4,text:'Thin, powerful, gorgeous screen. Very expensive but a premium product that shows.'}]},
+
+  {id:37,brand:'Samsung',name:'Galaxy Tab S10 Ultra',category:'tablets',price:1099,original:1299,sku:'SAM-GTS10U-256-GRP',emoji:'📱',
+   colors:['Graphite'],storage:['256GB','512GB'],
+   rating:4.6,reviews:654,stock:'in',qty:18,ship:'3-5 days',warranty:'1yr Samsung',badge:'sale',
+   desc:'The Samsung Galaxy Tab S10 Ultra features a massive 14.6" Dynamic AMOLED 2X display with 120Hz. Snapdragon 8 Gen 3 processor, Samsung DeX desktop mode, and the included S Pen makes it a true productivity powerhouse.',
+   specs:{Display:'14.6" AMOLED 2X 120Hz',Chip:'Snapdragon 8 Gen 3',Memory:'12GB–16GB',Storage:'256GB–512GB',Battery:'11,200mAh',Camera:'13MP + 8MP',Weight:'718g'},
+   tags:['14.6" Display','S Pen Included','DeX Mode','120Hz'],
+   images:['https://images.unsplash.com/photo-1561154464-82e9adf32764?w=600&q=80'],
+   reviewList:[{name:'Exec_Mode',date:'Sep 2024',stars:5,text:'DeX mode turns this into a proper desktop replacement. The S Pen precision is exceptional.'},
+               {name:'MediaConsume',date:'Oct 2024',stars:4,text:'14.6" OLED is incredible for movies and content. Heavy but worth it for the screen.'}]},
+
+  {id:38,brand:'Dell',name:'UltraSharp 32" 4K USB-C Monitor',category:'accessories',price:849,original:999,sku:'DEL-U3224KB-4K-HDR',emoji:'🖥️',
+   colors:['Black'],storage:[],
+   rating:4.7,reviews:543,stock:'in',qty:22,ship:'5-10 days',warranty:'3yr Dell Advanced',badge:'sale',
+   desc:'Dell UltraSharp U3224KB packs a 32" IPS Black panel with 4K resolution and up to 140Hz refresh rate. Thunderbolt 4 and USB-C 140W power delivery. Built-in 4K webcam with IR facial recognition.',
+   specs:{Size:'32" IPS Black',Resolution:'4K 3840x2160',Refresh:'140Hz',ColorGamut:'98% DCI-P3',USB:'TB4 + USB-C 140W PD',Webcam:'4K IR built-in',HDR:'DisplayHDR 1000'},
+   tags:['4K 140Hz','TB4','140W PD','4K Webcam Built-in'],
+   images:['https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&q=80'],
+   reviewList:[{name:'Designer_4K',date:'Oct 2024',stars:5,text:'The IPS Black panel has incredible contrast for an IPS. Colors are accurate and the built-in webcam is a bonus.'},
+               {name:'Developer_X',date:'Nov 2024',stars:4,text:'140W USB-C charges my MacBook while using it. One-cable setup is clean and the quality is excellent.'}]},
+
+  {id:39,brand:'ASUS',name:'ProArt PA32UCG Monitor 32"',category:'accessories',price:3999,original:4499,sku:'ASU-PA32UCG-4K-HDR',emoji:'🖥️',
+   colors:['Dark Gray'],storage:[],
+   rating:4.8,reviews:234,stock:'low',qty:4,ship:'7-14 days',warranty:'3yr ASUS ProArt',badge:'low',
+   desc:'The ASUS ProArt PA32UCG is a professional HDR monitor for video production and color grading. 32" IPS panel with 4K 144Hz, 1600-nit peak brightness, Dolby Vision/HDR10, Calman-verified color accuracy.',
+   specs:{Size:'32" IPS',Resolution:'4K 3840x2160',Refresh:'144Hz',Brightness:'1600 nits peak',ColorGamut:'99.5% DCI-P3',Calibration:'Calman Verified',Ports:'TB3, HDMI 2.1, DP 1.4'},
+   tags:['1600 nit HDR','Dolby Vision','Calman Verified','144Hz'],
+   images:['https://images.unsplash.com/photo-1564466809058-bf4114d55352?w=600&q=80'],
+   reviewList:[{name:'Colorist_Pro',date:'Jul 2024',stars:5,text:'This monitor is used on actual film productions. The color accuracy straight out of the box is exceptional.'},
+               {name:'Studio_Pro',date:'Aug 2024',stars:5,text:'Justifies the price for professional work. The HDR performance is simply unmatched by anything under $5000.'}]},
+
+  {id:40,brand:'Sony',name:'Bravia 9 QLED 65"',category:'accessories',price:2999,original:3499,sku:'SNY-BRV9-65-QLED-4K',emoji:'📺',
+   colors:['Black'],storage:[],
+   rating:4.7,reviews:423,stock:'in',qty:12,ship:'7-14 days (free delivery)',warranty:'2yr Sony',badge:'sale',
+   desc:'Sony Bravia 9 is the flagship 4K TV with Mini-LED QLED panel. XR Cognitive Processor handles motion, upscaling, and sound. Acoustic Multi-Audio+ fills the room with sound from the TV frame. Google TV and Bravia Connect.',
+   specs:{Display:'65" Mini-LED QLED 4K',Refresh:'144Hz',Brightness:'3000 nits peak',Sound:'60W Acoustic Multi-Audio',HDR:'Dolby Vision/HDR10+',Gaming:'ALLM, VRR, 4K 144Hz',OS:'Google TV'},
+   tags:['Mini-LED QLED','3000nit','144Hz Gaming','Dolby Vision'],
+   images:['https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&q=80'],
+   reviewList:[{name:'Cinephile22',date:'Sep 2024',stars:5,text:'Best TV I\'ve ever owned. The XR processor makes even old content look spectacular. Acoustic Multi-Audio is impressive.'},
+               {name:'Gamer_PS5',date:'Oct 2024',stars:4,text:'4K 144Hz with auto low latency is incredible for PS5. Absolutely stunning picture quality.'}]},
+
+  {id:41,brand:'Bose',name:'SoundLink Max',category:'audio',price:399,original:429,sku:'BOS-SLMAX-BLK-BT',emoji:'🔊',
+   colors:['Black','Cypress Green'],storage:[],
+   rating:4.6,reviews:765,stock:'in',qty:34,ship:'2-4 days',warranty:'1yr Bose',badge:'new',
+   desc:'The Bose SoundLink Max is the largest and most powerful SoundLink ever. Premium aluminum housing, IP67 waterproof rating, and up to 20 hours of playtime. Party Mode connects multiple speakers. Built-in speakerphone.',
+   specs:{Battery:'20hrs',Charging:'USB-C',Bluetooth:'5.3',IPRating:'IP67',Weight:'1.2kg',PartyMode:'Up to 2 speakers',Speakerphone:'Built-in'},
+   tags:['IP67','20hr Battery','Party Mode','Premium Aluminum'],
+   images:['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80'],
+   reviewList:[{name:'Party_Host',date:'Sep 2024',stars:5,text:'Best outdoor speaker I\'ve ever had. Volume gets incredibly loud and bass is room-filling.'},
+               {name:'Hiker_2024',date:'Oct 2024',stars:4,text:'IP67 and the aluminum housing makes it feel bulletproof. Sound quality is exceptional.'}]},
+
+  {id:42,brand:'DJI',name:'Osmo Pocket 3',category:'cameras',price:519,original:579,sku:'DJI-OSMPKT3-CRT-4K',emoji:'📷',
+   colors:['Standard','Creator Combo'],storage:[],
+   rating:4.7,reviews:567,stock:'in',qty:38,ship:'2-4 days',warranty:'1yr DJI',badge:'sale',
+   desc:'DJI Osmo Pocket 3 is the world\'s first 1" CMOS pocket gimbal camera. 4K 120fps, 10-bit D-Log M color profile, and RockSteady 3.0 stabilization. The 2" touchscreen rotates 180° for vlogging. 166-minute battery life.',
+   specs:{Sensor:'1" CMOS',Video:'4K 120fps / 4K HDR',Stabilization:'RockSteady 3.0',Battery:'166min',Screen:'2" 360° rotate',Color:'10-bit D-Log M',Weight:'179g'},
+   tags:['1" CMOS','4K 120fps','RockSteady 3.0','179g'],
+   images:['https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&q=80'],
+   reviewList:[{name:'Vlogger_Pro',date:'Oct 2024',stars:5,text:'This replaced my full camera setup for travel. 4K 120fps in a pocket-sized device is wild.'},
+               {name:'ContentCreator',date:'Nov 2024',stars:5,text:'Stabilization is incredible. Footage looks gimbal-smooth while just walking around.'}]},
+
+  {id:43,brand:'Microsoft',name:'Surface Pro 11',category:'laptops',price:1299,original:1499,sku:'MSF-SURPRO11-512-PLT',emoji:'💻',
+   colors:['Platinum','Black'],storage:['256GB SSD','512GB SSD','1TB SSD'],
+   rating:4.5,reviews:432,stock:'in',qty:24,ship:'3-5 days',warranty:'1yr Microsoft',badge:'new',
+   desc:'Surface Pro 11 runs on Snapdragon X Elite with Microsoft Copilot+ AI features built-in. 13" PixelSense Flow display with 120Hz. Recall and Cocreator AI features. Up to 22 hours of battery. Includes Wi-Fi 7.',
+   specs:{Display:'13" PixelSense 120Hz',Chip:'Snapdragon X Elite',Memory:'16GB–64GB LPDDR5X',Storage:'256GB–1TB SSD',Battery:'22hrs',Connectivity:'Wi-Fi 7 + 5G',OS:'Windows 11 Copilot+'},
+   tags:['Copilot+ AI','22hr Battery','Wi-Fi 7','Detachable Keyboard'],
+   images:['https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80'],
+   reviewList:[{name:'MicrosoftFan',date:'Jul 2024',stars:4,text:'Copilot+ features are impressive and genuinely useful. Battery life is crazy long for a 2-in-1.'},
+               {name:'Business_User',date:'Aug 2024',stars:5,text:'Best Windows 2-in-1 available. Snapdragon X Elite makes it fast and efficient.'}]},
+
+  {id:44,brand:'Samsung',name:'Galaxy Ring',category:'wearables',price:399,original:399,sku:'SAM-GALRING-SZ9-BLK',emoji:'⌚',
+   colors:['Titanium Black','Titanium Silver','Titanium Gold'],storage:[],
+   rating:4.4,reviews:345,stock:'in',qty:41,ship:'2-4 days',warranty:'1yr Samsung',badge:'new',
+   desc:'The Samsung Galaxy Ring is the first smart ring to offer 24/7 health monitoring without a subscription. Tracks heart rate, SpO2, temperature, sleep, and activity. IP68 waterproof. Up to 9 days battery life. Works with Galaxy Watch.',
+   specs:{Battery:'7-9 days',Charging:'Wireless charging case',IPRating:'IP68',Sensors:'HR, SpO2, Temp, Accel',Sizes:'5-15',Weight:'2-3g',Subscription:'None'},
+   tags:['No Subscription','9-Day Battery','IP68','24/7 Health Tracking'],
+   images:['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80'],
+   reviewList:[{name:'Health_Tech',date:'Aug 2024',stars:4,text:'Love wearing it 24/7 including sleep. The health data is accurate and the no-subscription model is refreshing.'},
+               {name:'RingUser',date:'Sep 2024',stars:4,text:'Incredibly comfortable to wear. Sleep tracking is detailed and battery really does last 7 days.'}]},
+
+  {id:45,brand:'Jabra',name:'Evolve2 85 MS Headset',category:'audio',price:349,original:449,sku:'JAB-EV285-MS-BLK-BT',emoji:'🎧',
+   colors:['Black','Beige'],storage:[],
+   rating:4.6,reviews:678,stock:'in',qty:29,ship:'2-5 days',warranty:'2yr Jabra',badge:'sale',
+   desc:'Jabra\'s flagship professional headset for hybrid work. 10-mic beamforming array for Crystal Clear calls. ANC twice as effective as competitors. 37-hour battery. Microsoft Teams certified. Professional carry case included.',
+   specs:{Battery:'37hrs ANC on',Mics:'10-mic beamforming',BT:'5.2 Multipoint',ANC:'Advanced Hybrid ANC',Certification:'Microsoft Teams',Weight:'340g',Carry:'Hard case included'},
+   tags:['10-Mic Array','37hr Battery','Teams Certified','2yr Warranty'],
+   images:['https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600&q=80'],
+   reviewList:[{name:'Enterprise_IT',date:'Jun 2024',stars:5,text:'Deployed across our entire team. Call quality is exceptional and Teams integration is seamless.'},
+               {name:'Remote_Lead',date:'Jul 2024',stars:5,text:'Best professional headset for remote work. The mic clarity gets compliments on every call.'}]},
+
+  {id:46,brand:'HP',name:'LaserJet Pro MFP 4301fdw',category:'accessories',price:329,original:399,sku:'HP-LJP4301FDW-WLS',emoji:'🖨️',
+   colors:['White/Black'],storage:[],
+   rating:4.5,reviews:891,stock:'in',qty:47,ship:'3-7 days',warranty:'1yr HP+',badge:'sale',
+   desc:'HP LaserJet Pro multifunction: print, scan, copy, and fax. 42ppm laser speed, duplex printing and scanning, 2.7" color touchscreen. HP Smart app for mobile printing. Wi-Fi, Ethernet, USB, and Bluetooth. Up to 80,000 pages/month.',
+   specs:{Speed:'42 ppm',Functions:'Print/Scan/Copy/Fax',Paper:'250-sheet tray',Duplex:'Auto duplex print+scan',Connectivity:'Wi-Fi/Ethernet/BT',Display:'2.7" Color Touch',Volume:'80,000 pages/month'},
+   tags:['42ppm Laser','Auto Duplex','Wi-Fi 5GHz','HP Smart App'],
+   images:['https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&q=80'],
+   reviewList:[{name:'Small_Biz',date:'Jul 2024',stars:5,text:'Replaced our office inkjet. Much faster, sharper prints, and no ink drying out. Excellent business printer.'},
+               {name:'Home_Office',date:'Aug 2024',stars:4,text:'Great all-in-one. Wireless setup was easy and print quality is sharp. Very reliable.'}]},
+
+  {id:47,brand:'Apple',name:'Mac mini M4',category:'laptops',price:599,original:599,sku:'APL-MACMINI-M4-256-SLV',emoji:'💻',
+   colors:['Silver'],storage:['256GB SSD','512GB SSD','1TB SSD','2TB SSD'],
+   rating:4.9,reviews:2134,stock:'in',qty:56,ship:'1-3 days',warranty:'1yr Apple',badge:'hot',
+   desc:'The most dramatic Mac mini redesign in 20 years. M4 chip is 50% faster than M2. Now with 3x Thunderbolt 4 ports on the front. Smaller than a tissue box. 16GB unified memory standard. Incredible value for an M4 Mac.',
+   specs:{Chip:'Apple M4',Memory:'16GB–32GB',Storage:'256GB–2TB SSD',Ports:'3x TB4 front + 2x TB4 rear + HDMI + 3x USB-A',Display:'Supports up to 3 external displays',Ethernet:'10Gb optional',Weight:'0.67kg'},
+   tags:['M4 Chip','16GB Standard','3x TB4 Front','0.67kg'],
+   images:['https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80'],
+   reviewList:[{name:'HomeServer',date:'Nov 2024',stars:5,text:'Runs 3 monitors flawlessly. The redesign is beautiful. Performance is incredible for the price.'},
+               {name:'Switcher_2024',date:'Dec 2024',stars:5,text:'Switched from a Windows desktop. This thing is blazing fast, silent, and tiny. Incredible value.'}]},
+
+  {id:48,brand:'Razer',name:'BlackWidow V4 Pro Keyboard',category:'accessories',price:229,original:249,sku:'RZR-BWV4P-RGB-BLK-MX',emoji:'⌨️',
+   colors:['Black','White'],storage:[],
+   rating:4.6,reviews:1234,stock:'in',qty:62,ship:'1-3 days',warranty:'2yr Razer',badge:'sale',
+   desc:'Razer BlackWidow V4 Pro is a premium wireless mechanical gaming keyboard. Razer Yellow (linear) or Green (clicky) switches with 80M keystroke rating. Chroma RGB per-key lighting. Razer HyperSpeed wireless at 4000Hz polling.',
+   specs:{Switches:'Razer Yellow / Green',Polling:'4000Hz (wired)',Wireless:'HyperSpeed (BT+2.4GHz)',Battery:'200hrs (no RGB)',Lighting:'Chroma RGB per-key',Macro:'Dedicated keys + dial',Weight:'1.27kg'},
+   tags:['4000Hz Polling','200hr Battery','HyperSpeed Wireless','Chroma RGB'],
+   images:['https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80'],
+   reviewList:[{name:'MechKeyFan',date:'Sep 2024',stars:5,text:'The 4000Hz polling gives a tangible competitive advantage. Yellow switches are so satisfying to type on.'},
+               {name:'Gaming_Setup',date:'Oct 2024',stars:4,text:'Premium keyboard with premium features. HyperSpeed wireless is completely lag-free.'}]},
+
+  {id:49,brand:'Canon',name:'EOS R50 Creator Kit',category:'cameras',price:879,original:999,sku:'CAN-EOSR50-CRKIT-BLK',emoji:'📷',
+   colors:['Black','White'],storage:[],
+   rating:4.6,reviews:567,stock:'in',qty:33,ship:'2-5 days',warranty:'1yr Canon',badge:'sale',
+   desc:'Canon EOS R50 Creator Kit is designed for content creators and streamers. 24.2MP APS-C sensor, eye AF, 4K video, clean HDMI output for streaming. Includes EF-M 18-45mm lens. Works as a USB webcam — no capture card needed.',
+   specs:{Sensor:'24.2MP APS-C',AF:'Dual Pixel CMOS AF II',Video:'4K 30fps / 1080p 120fps',Lens:'RF-S 18-45mm f/4.5-6.3',HDMI:'Clean 4K output',Webcam:'USB streaming',Weight:'375g body'},
+   tags:['USB Webcam','4K Clean HDMI','Eye AF','Creator Kit'],
+   images:['https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80'],
+   reviewList:[{name:'YouTuber_X',date:'Aug 2024',stars:5,text:'Perfect for YouTube and streaming. USB webcam mode means zero setup and the image quality destroys any webcam.'},
+               {name:'PhotoHobby',date:'Sep 2024',stars:4,text:'Great entry-level mirrorless. Eye AF is impressive and 4K video is clean and detailed.'}]},
+
+  {id:50,brand:'Samsung',name:'Galaxy Buds3 Pro',category:'audio',price:249,original:279,sku:'SAM-GBP3-SLV-IPX7',emoji:'🎧',
+   colors:['Silver','White'],storage:[],
+   rating:4.5,reviews:823,stock:'in',qty:71,ship:'1-3 days',warranty:'1yr Samsung',badge:'new',
+   desc:'Samsung Galaxy Buds3 Pro introduces an iconic open arc design with customizable fit. Advanced ANC with 360 Audio spatial sound. Adaptive EQ. 29 hours total battery with ANC off. Hi-Fi 24-bit audio quality.',
+   specs:{Battery:'6hrs + 23hrs case (ANC off)',Bluetooth:'5.4',ANC:'Advanced two-way ANC',Audio:'24-bit Hi-Fi',IPRating:'IPX7 buds / IPX2 case',Weight:'5.9g/bud',Codec:'SSC HiFi'},
+   tags:['24-bit Hi-Fi','IPX7','Spatial Audio 360','29hr Total'],
+   images:['https://images.unsplash.com/photo-1606741965429-02919ef9f1b1?w=600&q=80'],
+   reviewList:[{name:'AudioPhile',date:'Sep 2024',stars:4,text:'The open arc design is comfortable for all-day wear. 360 Audio is impressive for earbuds.'},
+               {name:'SamsungFan',date:'Oct 2024',stars:5,text:'Best Samsung earbuds yet. ANC is improved and 24-bit audio makes music sound incredible.'}]},
+
+  {id:51,brand:'Lenovo',name:'Legion 7i Gen 9 Gaming Laptop',category:'laptops',price:1899,original:2199,sku:'LNV-LEG7I-G9-RTX4080',emoji:'💻',
+   colors:['Misty Grey','Eclipse Black'],storage:['1TB SSD','2TB SSD'],
+   rating:4.7,reviews:432,stock:'in',qty:16,ship:'3-7 days',warranty:'2yr Lenovo',badge:'sale',
+   desc:'Lenovo Legion 7i Gen 9 is the ultimate gaming laptop. Intel Core Ultra 9 processor, up to RTX 4080, and a 16" 2560x1600 240Hz IPS display. Legion ColdFront 5 cooling with quad exhaust and vapor chamber for sustained peak performance.',
+   specs:{Display:'16" QHD+ IPS 240Hz',CPU:'Intel Core Ultra 9',GPU:'RTX 4080 12GB',Memory:'32GB DDR5',Storage:'1TB–2TB NVMe',Battery:'99.9Wh',Weight:'2.4kg'},
+   tags:['RTX 4080','240Hz QHD+','Vapor Chamber','99.9Wh Battery'],
+   images:['https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80'],
+   reviewList:[{name:'GamerDad',date:'Jul 2024',stars:5,text:'The 240Hz display makes competitive games smooth as butter. RTX 4080 handles ray tracing at QHD flawlessly.'},
+               {name:'ContentCreate',date:'Aug 2024',stars:4,text:'Gaming and creative work both handled superbly. Fans can get loud under load.'}]},
+
+  {id:52,brand:'Apple',name:'AirPods Max (USB-C)',category:'audio',price:549,original:549,sku:'APL-APMX-USBC-MDN',emoji:'🎧',
+   colors:['Midnight','Starlight','Sky Blue','Purple','Orange'],storage:[],
+   rating:4.6,reviews:2341,stock:'in',qty:38,ship:'2-4 days',warranty:'1yr Apple',badge:'new',
+   desc:'AirPods Max now feature USB-C charging and stunning new colors. Apple-designed H2 chip powers industry-leading Active Noise Cancellation and Transparency mode. Computational audio processes in real time. 20-hour battery life.',
+   specs:{Chip:'Apple H2',Battery:'20hrs (ANC on)',Charging:'USB-C',ANC:'Industry-leading + Transparency',Audio:'Computational + Spatial Audio',Weight:'385g',Headband:'Breathable Knit Mesh'},
+   tags:['USB-C','20hr Battery','Spatial Audio','Knit Mesh'],
+   images:['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80'],
+   reviewList:[{name:'Apple_Fan',date:'Sep 2024',stars:5,text:'The new colors are gorgeous. Spatial Audio for movies is a true cinema experience. Best-sounding headphones for Apple users.'},
+               {name:'ANC_Seeker',date:'Oct 2024',stars:4,text:'ANC is excellent and the aluminum build feels incredibly premium. Battery life is solid at 20hrs.'}]},
+
+  {id:53,brand:'Xiaomi',name:'14 Ultra',category:'smartphones',price:1099,original:1199,sku:'XIA-14U-512-BLK-LEI',emoji:'📱',
+   colors:['Black','White','Orange'],storage:['256GB','512GB','1TB'],
+   rating:4.6,reviews:567,stock:'in',qty:24,ship:'3-7 days',warranty:'1yr Xiaomi',badge:'new',
+   desc:'Xiaomi 14 Ultra is the ultimate Leica photography smartphone. Quad Leica Summilux cameras including a 1" Type sensor. Snapdragon 8 Gen 3 processor. 5,000mAh battery with 90W wired + 80W wireless charging.',
+   specs:{Display:'6.73" LTPO AMOLED 120Hz',Chip:'Snapdragon 8 Gen 3',Camera:'50MP 1" + 50MP 3.2x + 50MP 5x + 50MP 0.6x',Battery:'5,000mAh',Charging:'90W + 80W wireless',OS:'HyperOS / Android 14',Weight:'219g'},
+   tags:['Leica Quad Camera','1" Sensor','80W Wireless','Snapdragon 8 Gen 3'],
+   images:['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80'],
+   reviewList:[{name:'Photo_Nerd',date:'Mar 2024',stars:5,text:'The Leica 1" sensor is incredible in low light. This rivals dedicated cameras for photography.'},
+               {name:'TechBlog',date:'Apr 2024',stars:4,text:'Best camera phone for photography. The Leica colors and optical quality are in a class of their own.'}]},
+
+  {id:54,brand:'Sony',name:'WF-1000XM5 Earbuds',category:'audio',price:279,original:299,sku:'SNY-WF1000XM5-BLK',emoji:'🎧',
+   colors:['Black','Platinum Silver'],storage:[],
+   rating:4.7,reviews:2134,stock:'in',qty:67,ship:'1-3 days',warranty:'1yr Sony',badge:'hot',
+   desc:'Sony\'s flagship earbuds with the smallest and lightest WF series form factor yet. 8.4mm driver unit, Dynamic Driver X. Industry-leading noise cancellation with two processors and 8 microphones. 8hr battery + 24hr case.',
+   specs:{Driver:'8.4mm Dynamic Driver X',Battery:'8hrs + 24hrs case',Bluetooth:'5.3 Multipoint',Codec:'LDAC/LHDC/AAC/SBC','ANC':'Industry Leading',IPRating:'IPX4',Weight:'5.9g/bud'},
+   tags:['LDAC Hi-Res','8hr Battery','Multipoint BT','IPX4'],
+   images:['https://images.unsplash.com/photo-1606741965429-02919ef9f1b1?w=600&q=80'],
+   reviewList:[{name:'LDAC_Fan',date:'Jun 2024',stars:5,text:'LDAC with a Sony DAP is a different level of audio quality. ANC rivals the XM5 headphones.'},
+               {name:'Audiophile_E',date:'Jul 2024',stars:5,text:'Best-sounding earbuds I\'ve ever tested. Dynamic Driver X has incredible detail and dynamics.'}]},
+
+  {id:55,brand:'HP',name:'OMEN 16 Gaming Laptop',category:'laptops',price:1399,original:1599,sku:'HP-OMEN16-RTX4070-512',emoji:'💻',
+   colors:['Shadow Black'],storage:['512GB SSD','1TB SSD'],
+   rating:4.5,reviews:543,stock:'in',qty:22,ship:'3-7 days',warranty:'1yr HP+',badge:'sale',
+   desc:'HP OMEN 16 is a high-performance gaming laptop with Intel Core i7 and RTX 4070. 165Hz IPS display with DCI-P3 coverage. OMEN Tempest cooling with dual radiators. Supports OMEN Overclock for GPU and VRAM boosting.',
+   specs:{Display:'16.1" FHD IPS 165Hz',CPU:'Intel Core i7-13700HX',GPU:'RTX 4070 8GB',Memory:'16GB DDR5',Storage:'512GB–1TB NVMe',Battery:'83Wh',Weight:'2.4kg'},
+   tags:['RTX 4070','165Hz IPS','DCI-P3','Omen Overclock'],
+   images:['https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=600&q=80'],
+   reviewList:[{name:'GamerBudget',date:'Aug 2024',stars:4,text:'Great value gaming laptop. RTX 4070 handles most games at max settings. Cooling is effective.'},
+               {name:'CollegeGamer',date:'Sep 2024',stars:5,text:'Perfect for university gaming. Powerful, decent battery, and the OMEN software is useful.'}]},
+];
+
+let filteredProducts = [...PRODUCTS];
+let activeCategory = 'all';
+let activeBrand = null;
+let cart = [];
+let wishlist = new Set();
+let currentProduct = null;
+let selectedVariants = {};
+
+const BRANDS = ['Apple','Samsung','Sony','Dell','Lenovo','ASUS','Logitech','JBL','Canon','DJI','PlayStation','Xbox','Bose','Microsoft','HP','Razer','GoPro','Google','Fitbit','Jabra','Nintendo','Xiaomi'];
+
+function initBrands() {
+  const scroll = document.getElementById('brandsScroll');
+  const html = [...BRANDS,...BRANDS].map(b=>`<span class="brand-pill" onclick="filterByBrand('${b}')">${b}</span>`).join('');
+  scroll.innerHTML = html;
+}
+
+function renderStars(r){
+  const full=Math.floor(r), half=r%1>=.5?1:0, empty=5-full-half;
+  return '★'.repeat(full)+(half?'½':'')+'☆'.repeat(empty);
+}
+
+function getStockLabel(p){
+  if(p.stock==='out') return `<span class="card-stock stock-out">✗ Out of Stock</span>`;
+  if(p.stock==='low') return `<span class="card-stock stock-low">⚠ Only ${p.qty} left</span>`;
+  return `<span class="card-stock stock-in">✓ In Stock (${p.qty} units)</span>`;
+}
+
+function getDiscount(p){return Math.round((1-p.price/p.original)*100)}
+
+function renderCard(p){
+  const disc=getDiscount(p);
+  const badge = p.badge ? `<div class="card-badge badge-${p.badge==='hot'?'hot':p.badge==='new'?'new':p.badge==='sale'?'sale':p.badge==='low'?'low':'out'}">${p.badge==='hot'?'🔥 Hot':p.badge==='new'?'✨ New':p.badge==='sale'?`-${disc}% OFF`:p.badge==='low'?'⚡ Low Stock':p.badge}</div>` : '';
+  const imgEl = p.images && p.images.length ? `<img class="card-img" src="${p.images[0]}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextSibling.style.display='flex'"><div class="card-img-placeholder" style="display:none">${p.emoji}</div>` : `<div class="card-img-placeholder">${p.emoji}</div>`;
+  const tags = (p.tags||[]).slice(0,3).map(t=>`<span class="spec-tag">${t}</span>`).join('');
+  const wishActive = wishlist.has(p.id) ? 'active' : '';
+  const cartBtn = p.stock==='out' ? `<span class="btn-buy-disabled">Unavailable</span>` : `<button class="btn-cart" onclick="addToCart(${p.id},event)">Add to Cart</button><button class="btn-buy" onclick="addToCart(${p.id},event)">Buy</button>`;
+  return `<div class="product-card" onclick="openProduct(${p.id})">
+    ${badge}
+    <div class="card-wish ${wishActive}" onclick="toggleWish(${p.id},event)">♡</div>
+    ${imgEl}
+    <div class="card-body">
+      <div class="card-brand">${p.brand}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-specs">${tags}</div>
+      <div class="card-rating"><span class="stars">${renderStars(p.rating)}</span><span class="rating-num">${p.rating} (${p.reviews.toLocaleString()})</span></div>
+      <div class="card-pricing">
+        <span class="price-current">$${p.price.toLocaleString()}</span>
+        ${p.original>p.price?`<span class="price-original">$${p.original.toLocaleString()}</span><span class="price-save">Save $${(p.original-p.price)}</span>`:''}
+      </div>
+      ${getStockLabel(p)}
+      <div class="card-footer">${cartBtn}</div>
+    </div>
+  </div>`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('productsGrid');
+  const empty = document.getElementById('emptyState');
+  document.getElementById('productCount').textContent = `(${filteredProducts.length})`;
+  if(!filteredProducts.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  grid.innerHTML = filteredProducts.map(renderCard).join('');
+}
+
+function filterByCategory(cat) {
+  activeCategory = cat;
+  activeBrand = null;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  const btn = document.getElementById(`cat-${cat}`);
+  if(btn) btn.classList.add('active');
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  filteredProducts = PRODUCTS.filter(p=>{
+    const matchCat = cat==='all' || p.category===cat;
+    const matchSearch = !search || p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search) || (p.tags||[]).some(t=>t.toLowerCase().includes(search));
+    return matchCat && matchSearch;
+  });
+  document.getElementById('sectionTitle').innerHTML = `${cat==='all'?'All Products':cat.charAt(0).toUpperCase()+cat.slice(1)} <span style="color:var(--text3);font-weight:400;font-size:14px" id="productCount">(${filteredProducts.length})</span>`;
+  renderGrid();
+}
+
+function filterByBrand(brand) {
+  activeBrand = brand;
+  activeCategory = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  filteredProducts = PRODUCTS.filter(p=>p.brand===brand);
+  document.getElementById('sectionTitle').innerHTML = `${brand} Products <span style="color:var(--text3);font-weight:400;font-size:14px">(${filteredProducts.length})</span>`;
+  renderGrid();
+}
+
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  filteredProducts = PRODUCTS.filter(p=>{
+    const matchCat = activeCategory==='all' || p.category===activeCategory;
+    const matchBrand = !activeBrand || p.brand===activeBrand;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.tags||[]).some(t=>t.toLowerCase().includes(q)) || (p.desc||'').toLowerCase().includes(q);
+    return matchCat && matchBrand && matchQ;
+  });
+  renderGrid();
+}
+
+function handleSort(val){
+  if(val==='price-low') filteredProducts.sort((a,b)=>a.price-b.price);
+  else if(val==='price-high') filteredProducts.sort((a,b)=>b.price-a.price);
+  else if(val==='rating') filteredProducts.sort((a,b)=>b.rating-a.rating);
+  else if(val==='discount') filteredProducts.sort((a,b)=>getDiscount(b)-getDiscount(a));
+  else if(val==='newest') filteredProducts.sort((a,b)=>b.id-a.id);
+  else filteredProducts.sort((a,b)=>a.id-b.id);
+  renderGrid();
+}
+
+function openProduct(id){
+  currentProduct = PRODUCTS.find(p=>p.id===id);
+  if(!currentProduct) return;
+  selectedVariants = {color:currentProduct.colors?.[0], storage:currentProduct.storage?.[0]};
+  renderModal();
+  document.getElementById('productModal').style.display='flex';
+  document.body.style.overflow='hidden';
+}
+
+function closeProduct(){
+  document.getElementById('productModal').style.display='none';
+  document.body.style.overflow='';
+  currentProduct = null;
+}
+
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('productModal')) closeProduct();
+}
+
+function renderModal(){
+  const p = currentProduct;
+  const disc = getDiscount(p);
+  document.getElementById('modalHeaderName').textContent = p.name;
+  document.getElementById('modalBreadcrumb').textContent = `Home / ${p.category.charAt(0).toUpperCase()+p.category.slice(1)} / ${p.brand}`;
+
+  // Gallery
+  let galleryHtml = '';
+  if(p.images && p.images.length){
+    galleryHtml += `<img class="modal-main-img" id="mainImg" src="${p.images[0]}" alt="${p.name}" onerror="this.style.display='none'">`;
+    galleryHtml += `<div class="modal-thumbnails">`;
+    p.images.forEach((img,i)=>{
+      galleryHtml += `<img class="modal-thumb ${i===0?'active':''}" src="${img}" onclick="changeImg('${img}',this)" onerror="this.style.display='none'">`;
+    });
+    galleryHtml += `<div class="modal-thumb-ph" title="View 3D">${p.emoji}</div>`;
+    galleryHtml += '</div>';
+  } else {
+    galleryHtml = `<div class="modal-main-img-placeholder">${p.emoji}</div>`;
+  }
+  document.getElementById('modalGallery').innerHTML = galleryHtml;
+
+  // Info
+  let colorOpts = (p.colors||[]).map(c=>`<button class="variant-btn ${selectedVariants.color===c?'active':''}" onclick="selectVariant('color','${c}',this)">${c}</button>`).join('');
+  let storageOpts = (p.storage||[]).map(s=>`<button class="variant-btn ${selectedVariants.storage===s?'active':''}" onclick="selectVariant('storage','${s}',this)">${s}</button>`).join('');
+  let specsHtml = Object.entries(p.specs||{}).map(([k,v])=>`<div class="spec-item"><div class="spec-key">${k}</div><div class="spec-val">${v}</div></div>`).join('');
+  const stockBadge = p.stock==='out'?`<span class="stock-badge out">✗ Out of Stock</span>`:p.stock==='low'?`<span class="stock-badge low">⚠ Only ${p.qty} left</span>`:`<span class="stock-badge in">✓ In Stock</span>`;
+  const actionBtns = p.stock==='out' ? `<button disabled style="flex:1;padding:12px;border-radius:10px;background:var(--surface3);color:var(--text3);border:none;font-size:14px">Unavailable</button><button class="modal-buy" style="background:var(--border)">Notify Me</button>` : `<button class="modal-cart" onclick="addToCart(${p.id},event)">🛒 Add to Cart</button><button class="modal-buy" onclick="addToCart(${p.id},event)">Buy Now →</button>`;
+
+  document.getElementById('modalInfo').innerHTML = `
+    <div class="modal-brand">${p.brand} · SKU: ${p.sku}</div>
+    <div class="modal-name">${p.name}</div>
+    <div class="modal-rating"><span class="stars" style="font-size:15px">${renderStars(p.rating)}</span><span style="font-size:13px;color:var(--text2)">${p.rating}/5 · ${p.reviews.toLocaleString()} reviews</span></div>
+    <div class="modal-price-row">
+      <span class="modal-price">$${p.price.toLocaleString()}</span>
+      ${p.original>p.price?`<span class="modal-orig">$${p.original.toLocaleString()}</span><span class="modal-save">Save $${p.original-p.price} (${disc}% off)</span>`:''}
+    </div>
+    <div class="modal-desc">${p.desc}</div>
+    ${colorOpts?`<div class="modal-variants"><div class="variant-label">Color</div><div class="variant-options">${colorOpts}</div></div>`:''}
+    ${storageOpts?`<div class="modal-variants"><div class="variant-label">Storage</div><div class="variant-options">${storageOpts}</div></div>`:''}
+    <div class="modal-specs"><div class="specs-title">Specifications</div><div class="specs-grid">${specsHtml}</div></div>
+    <div class="modal-stock-ship">${stockBadge}<span class="ship-info">🚚 Ships in ${p.ship}</span><span class="ship-info">📦 Free returns 30 days</span></div>
+    <div class="modal-actions">${actionBtns}</div>
+    <div class="modal-warranty">
+      <span class="warranty-item">🛡 ${p.warranty}</span>
+      <span class="warranty-item">🔒 Secure checkout</span>
+      <span class="warranty-item">✅ Authorized retailer</span>
+    </div>
+  `;
+
+  // Reviews
+  const rl = p.reviewList || [];
+  const bars = [5,4,3,2,1].map(n=>{
+    const cnt = rl.filter(r=>r.stars===n).length;
+    const pct = rl.length ? Math.round(cnt/rl.length*100) : 0;
+    return `<div class="bar-row"><span style="color:var(--accent3)">${n}★</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span style="color:var(--text3)">${cnt}</span></div>`;
+  }).join('');
+  const reviewCards = rl.map(r=>`<div class="review-card"><div class="review-top"><span class="reviewer">${r.name}</span><span class="review-date">${r.date}</span></div><div style="color:var(--accent3);font-size:12px;margin-bottom:5px">${'★'.repeat(r.stars)}</div><div class="review-text">${r.text}</div></div>`).join('');
+  document.getElementById('modalReviews').innerHTML = `
+    <div class="reviews-header"><span style="font-family:var(--font-head);font-size:16px;font-weight:700">Customer Reviews</span><span style="font-size:12px;color:var(--text3)">${p.reviews.toLocaleString()} total reviews</span></div>
+    <div class="review-summary"><div class="review-score">${p.rating}</div><div style="display:flex;flex-direction:column;align-items:flex-start"><div style="color:var(--accent3);font-size:18px;margin-bottom:4px">${'★'.repeat(Math.round(p.rating))}</div><div style="font-size:12px;color:var(--text3)">${p.reviews.toLocaleString()} verified reviews</div></div><div class="review-bars" style="flex:1;max-width:300px">${bars}</div></div>
+    <div class="review-cards">${reviewCards||'<div style="color:var(--text3);font-size:13px">No reviews yet</div>'}</div>
+  `;
+}
+
+function changeImg(src, el){
+  const main = document.getElementById('mainImg');
+  if(main){main.src=src;}
+  document.querySelectorAll('.modal-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectVariant(type, val, el){
+  selectedVariants[type] = val;
+  el.closest('.variant-options').querySelectorAll('.variant-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function addToCart(id, e){
+  e && e.stopPropagation && e.stopPropagation();
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p || p.stock==='out') return;
+  const variant = `${selectedVariants.color||''}${selectedVariants.storage?' · '+selectedVariants.storage:''}`;
+  const existing = cart.find(c=>c.id===id && c.variant===variant);
+  if(existing){existing.qty++;}
+  else{cart.push({id,name:p.name,price:p.price,emoji:p.emoji,img:p.images?.[0],brand:p.brand,variant,qty:1});}
+  updateCartUI();
+  showToast(`<span class="toast-accent">${p.name}</span> added to cart!`);
+}
+
+function updateCartUI(){
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent = total;
+  renderCart();
+}
+
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(!cart.length){
+    body.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div style="font-size:14px;font-weight:600;margin-bottom:6px;color:var(--text2)">Your cart is empty</div><div>Add some products to get started</div></div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  body.innerHTML = cart.map((c,i)=>`<div class="cart-item">
+    <div class="cart-item-img">${c.img?`<img src="${c.img}" style="width:56px;height:56px;border-radius:8px;object-fit:cover">`:c.emoji}</div>
+    <div class="cart-item-info">
+      <div class="cart-item-name">${c.name}</div>
+      <div class="cart-item-variant">${c.variant||''}</div>
+      <div class="cart-item-price">$${(c.price*c.qty).toLocaleString()}</div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="updateQty(${i},-1)">−</button>
+        <span style="font-size:13px;font-weight:600">${c.qty}</span>
+        <button class="qty-btn" onclick="updateQty(${i},1)">+</button>
+        <button class="cart-remove" onclick="removeFromCart(${i})">✕</button>
+      </div>
+    </div>
+  </div>`).join('');
+  const subtotal = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const shipping = subtotal > 50 ? 0 : 9.99;
+  const tax = Math.round(subtotal*0.0875*100)/100;
+  const total = subtotal + shipping + tax;
+  foot.innerHTML = `
+    <div class="cart-subtotal"><span style="color:var(--text2)">Subtotal</span><span>$${subtotal.toLocaleString()}</span></div>
+    <div class="cart-subtotal"><span style="color:var(--text2)">Shipping</span><span>${shipping===0?'<span style="color:var(--green)">FREE</span>':'$'+shipping}</span></div>
+    <div class="cart-subtotal"><span style="color:var(--text2)">Tax (8.75%)</span><span>$${tax}</span></div>
+    <div class="cart-total-row"><span>Total</span><span style="color:var(--accent)">$${total.toFixed(2)}</span></div>
+    <button class="checkout-btn" onclick="showToast('🎉 Redirecting to secure checkout...')">Secure Checkout →</button>
+    <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--text3)">🔒 256-bit SSL encryption · 30-day returns</div>
+  `;
+}
+
+function updateQty(i, delta){
+  cart[i].qty += delta;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  updateCartUI();
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCartUI();
+}
+
+function toggleCart(){
+  const sidebar = document.getElementById('cartSidebar');
+  sidebar.classList.toggle('open');
+  if(sidebar.classList.contains('open')) renderCart();
+}
+
+function toggleWish(id, e){
+  e && e.stopPropagation();
+  if(wishlist.has(id)) wishlist.delete(id); else wishlist.add(id);
+  document.getElementById('wishCount').textContent = wishlist.size;
+  renderGrid();
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p) showToast(wishlist.has(id)?`♡ <span class="toast-accent">${p.name}</span> wishlisted`:`Removed from wishlist`);
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// INIT
+initBrands();
+filterByCategory('all');
+</script>
+</body>
+</html>
